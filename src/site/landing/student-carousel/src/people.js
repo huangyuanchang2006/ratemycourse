@@ -9,6 +9,7 @@ export const featuredPeople = [
     title: "Chambers",
     subtitle: "SILS 26Spring",
     focus: "Business, Economics, group work, and course-planning tools",
+    focusJa: "ビジネス・経済系科目、グループワーク、履修計画ツール",
     focusZh: "商业、经济课程，小组合作与选课工具",
     courses: [
       "Comprehensive Japanese 4",
@@ -25,6 +26,7 @@ export const featuredPeople = [
     subtitle: "SILS 26Spring",
     focus:
       "Business, International Relations, people skills, and adapting to new environments",
+    focusJa: "ビジネス・国際関係科目、対人スキルと新しい環境への適応",
     focusZh: "商科、国际关系课程；人际交往、环境适应能力",
     courses: ["Comprehensive Japanese 4"],
     objectPosition: "40% 40%",
@@ -37,6 +39,7 @@ export const featuredPeople = [
     title: "Richard",
     subtitle: "SILS 25Fall",
     focus: "Humanities, history, and interdisciplinary courses",
+    focusJa: "人文学・歴史・学際系科目の履修体験",
     focusZh: "人文历史方向，跨学科课程体验",
     courses: ["Introductory Data Science 02"],
     objectPosition: "55% 40%",

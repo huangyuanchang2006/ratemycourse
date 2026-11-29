@@ -1,50 +1,88 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
-    <meta name="theme-color" content="#fffdfa" />
-    <meta name="description" content="RateMyCourse：找到适合你的早稻田课程。浏览课程、比较修课体验，查看免费选课指南。" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <meta name="description" content="RateMyCourse: Find Waseda courses that fit you. Explore official syllabi alongside verbatim student experiences." />
     <title>RateMyCourse · Find the courses that fit you</title>
-    <link rel="stylesheet" href="src/site/workspace.css?v=20261127-stage2b-1" />
-    <link rel="stylesheet" href="src/identity/wall.css?v=20261101-architecture-1" />
-    <script defer src="src/site/workspace-entry.js?v=20261127-stage2b-1"></script>
-</head>
+    <link rel="stylesheet" href="src/site/workspace.css?v=20261129-b1b" />
+    <link rel="stylesheet" href="src/identity/wall.css?v=20261129-b1b" />
+    <script defer src="src/site/workspace-entry.js?v=20261129-b1b"></script>
+  </head>
   <body>
-    <a class="skip" href="#main">跳到主要内容</a>
-    <header class="site-header">
-      <a class="brand" href="./" aria-label="RateMyCourse 首页">
-        <span>RateMyCourse<small>Course experiences</small></span>
-      </a>
-      <nav aria-label="RateMyCourse 导航">
-        <a href="./#/browse" data-nav="browse">课程浏览</a>
-        <a href="./#/saved" data-nav="saved">我的收藏</a>
-        <a href="guide.html" data-nav="guide">选课指南</a>
-        <a href="./#/browse?section=contributors" data-nav="contributors">分享者</a>
-        <a href="./#/mine" data-nav="mine">我的投稿</a>
-        <a href="./#/profile" data-nav="profile">个人名片</a>
-      </nav>
-      <div class="community-actions">
-        <button class="quiet" type="button" id="language-toggle">English</button>
-        <span id="account-nav"></span>
+    <a class="skip" href="#main">Skip to main content</a>
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <div class="header-brand-group">
+          <a class="brand" href="./" aria-label="RateMyCourse home">
+            <span class="brand-wordmark" lang="en">RateMyCourse</span>
+          </a>
+          <div class="header-dropdown school-switcher" data-dropdown="school">
+            <button class="school-pill" type="button" data-dropdown-trigger="school" aria-haspopup="dialog" aria-expanded="false" aria-controls="school-popover">
+              <span class="school-dot" aria-hidden="true"></span>
+              <span data-school-short>Waseda</span>
+              <span class="dropdown-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="header-popover school-popover" id="school-popover" role="dialog" aria-labelledby="school-popover-title" hidden>
+              <p class="popover-eyebrow" id="school-popover-title" data-school-eyebrow>ACTIVE CAMPUS</p>
+              <div class="school-active-row">
+                <strong data-school-name>Waseda University</strong>
+                <span class="pill bay" data-school-live>Live</span>
+              </div>
+              <p class="popover-note" data-school-note>All 13 undergraduate schools, GEC Open Courses, CJL &amp; JCulP. Planned expansion to Japan SGU Type A universities in 2027.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-drawer" id="site-navigation">
+          <nav class="header-nav" aria-label="RateMyCourse navigation">
+            <a href="./#/browse" data-nav="browse">Browse</a>
+            <a href="./#/saved" data-nav="saved">My semester</a>
+            <a href="./#/about" data-nav="about">About</a>
+            <a href="guide.html" data-nav="guide">Guide</a>
+          </nav>
+          <div class="community-actions">
+            <a class="button pill-cta write-review-btn" href="./#/share" data-nav-write>Write a review</a>
+            <span id="account-nav" class="account-slot"></span>
+          </div>
+        </div>
+
+        <div class="header-utilities">
+          <div class="header-dropdown lang-switcher" data-dropdown="lang">
+            <button class="lang-pill" id="language-toggle" type="button" data-dropdown-trigger="lang" aria-haspopup="menu" aria-expanded="false" aria-controls="workspace-lang-popover" aria-label="Choose language">
+              <span data-lang-current>EN</span>
+              <span class="dropdown-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="header-popover lang-popover" id="workspace-lang-popover" role="menu" aria-label="Interface language" hidden>
+              <button class="popover-item" type="button" role="menuitemradio" data-lang-select="en" aria-checked="true"><span>English</span><small>EN</small></button>
+              <button class="popover-item" type="button" role="menuitemradio" data-lang-select="ja" aria-checked="false"><span>日本語</span><small>JA</small></button>
+              <button class="popover-item" type="button" role="menuitemradio" data-lang-select="zh" aria-checked="false"><span>中文</span><small>ZH</small></button>
+            </div>
+          </div>
+          <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-navigation" aria-expanded="false" aria-label="Menu">
+            <svg class="icon-menu" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <svg class="icon-close" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+        </div>
       </div>
     </header>
     <main id="main" class="page shell" tabindex="-1" aria-live="polite"></main>
-    <noscript><p class="shell">请启用 JavaScript 以浏览课程。Enable JavaScript to browse courses. <a href="guide.html">选课指南 / Registration guide</a></p></noscript>
+    <noscript><p class="shell">Enable JavaScript to browse courses. 请启用 JavaScript 以浏览课程。 <a href="guide.html">Registration guide / 履修ガイド / 选课指南</a></p></noscript>
     <section id="contributors-wall" hidden></section>
     <footer>
-      <span>RateMyCourse · Course Experiences</span>
-      <span id="auth-notice">Google 登录仅用于账户与投稿归属，不代表学籍或修课经历已验证。</span>
+      <span id="footer-brand">RateMyCourse · Waseda University</span>
+      <span id="auth-notice">Google sign-in establishes account ownership; it does not verify student status or course attendance.</span>
     </footer>
     <div class="toast" role="status" id="toast" hidden></div>
     <dialog id="login" aria-labelledby="login-title">
-      <button class="close" type="button" data-close-login aria-label="关闭">×</button>
-      <b class="brand-mark login-mark">r.</b>
+      <button class="close" type="button" data-close-login aria-label="Close">×</button>
+      <span class="login-brand-badge" lang="en">RateMyCourse</span>
       <p class="eyebrow">GOOGLE SIGN-IN</p>
-      <h2 id="login-title">分享你的课程体验</h2>
-      <p id="login-description">浏览课程无需登录。登录后可提交体验、查看审核状态和编辑自己的投稿。</p>
-      <button class="button google" type="button" data-community-signin>使用 Google 继续</button>
-      <p class="small" id="login-privacy">登录邮箱不会显示在评价或个人名片中。此登录不读取 Gmail 邮件，也不会验证学籍。</p>
+      <h2 id="login-title">Continue with Google</h2>
+      <p id="login-description">Browse the official course catalog freely. Sign in to save courses to My semester, unlock full student experiences, and contribute your own.</p>
+      <button class="button google" type="button" data-community-signin>Continue with Google</button>
+      <p class="small" id="login-privacy">Your login email is not shown on reviews or profile cards. Sign-in does not read Gmail or verify student status.</p>
     </dialog>
   </body>
 </html>

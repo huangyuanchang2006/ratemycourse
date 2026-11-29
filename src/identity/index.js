@@ -174,18 +174,19 @@ export function createIdentity({ client: db, auth, view }) {
 
   function profileFormMarkup() {
     const mode = currentOnboardingMode();
-    const zh = view.language === "zh";
+    const L = (en, zh, ja) =>
+      view.language === "zh" ? zh : view.language === "ja" ? ja : en;
     const returnUrl = route().params.get("return") || "";
 
     if (mode === "reading") {
       const fullStepHref = `./#/profile?onboarding=contribute${returnUrl ? `&return=${encodeURIComponent(returnUrl)}` : ""}`;
-      return `<div class="page-heading"><div><p class="eyebrow">${zh ? "步骤 1 / 2 · 解锁完整评价" : "STEP 1 OF 2 · UNLOCK FULL REVIEWS"}</p><h1>${zh ? "填写 3 项基础信息" : "3 quick details to start reading"}</h1><p class="subtext">${zh ? "填完昵称、学部／项目和年级后即可阅读全部完整课程评价。简介和照片留到以后写评价或加入名片墙时再补。" : "Add your nickname, programme, and year to unlock all full course reviews. Bio and photo are only needed later if you decide to write a review or join the wall."}</p></div></div>
+      return `<div class="page-heading"><div><p class="eyebrow mono">${L("STEP 1 OF 2 · UNLOCK FULL REVIEWS", "步骤 1 / 2 · 解锁完整评价", "STEP 1 / 2 · レビュー全文をアンロック")}</p><h1>${L("3 quick details to start reading", "填写 3 项基础信息", "3つの基本情報でレビューを閲覧")}</h1><p class="subtext">${L("Add your nickname, programme, and year to unlock all full course reviews. Bio and photo are only needed later if you decide to write a review or join the wall.", "填完昵称、学部／项目和年级后即可阅读全部完整课程评价。简介和照片留到以后写评价或加入名片墙时再补。", "ニックネーム・所属学部・学年を入力すると、すべての履修レビュー全文が読めるようになります。自己紹介と写真はレビュー投稿時で構いません。")}</p></div></div>
         <div class="form-shell"><form id="profile-form" class="panel" data-profile-mode="reading">
-          <div class="field"><label for="profile-name">${escapeHtml(t("displayName"))} *</label><input id="profile-name" name="display_name" type="text" required maxlength="60" value="${escapeHtml(profile?.display_name || "")}" placeholder="${zh ? "填写你希望使用的昵称，无需真实姓名" : "Choose a nickname; your real name is not required"}"></div>
-          <div class="field-grid"><div class="field"><label for="profile-programme">${escapeHtml(t("programme"))} *</label><input id="profile-programme" name="programme" required maxlength="100" value="${escapeHtml(profile?.programme || "")}" placeholder="${zh ? "例如：SILS／商学部／CJL" : "e.g. SILS / School of Commerce / CJL"}"></div><div class="field"><label for="profile-year">${escapeHtml(t("profileStudyStage"))} *</label><input id="profile-year" name="study_year" required maxlength="60" value="${escapeHtml(profile?.study_year || "")}" placeholder="${zh ? "例如：大二／2026年春入学" : "e.g. Year 2 / Spring 2026 entry"}"></div></div>
-          <p class="hint">${zh ? "只填这 3 项不会把你的资料放到首页名片墙；以后随时可以在「个人名片」中补充简介和照片。" : "Completing these 3 details keeps your profile off the homepage wall. You can add a bio and photo anytime in Profile card."}</p>
+          <div class="field"><label for="profile-name">${escapeHtml(t("displayName"))} *</label><input id="profile-name" name="display_name" type="text" required maxlength="60" value="${escapeHtml(profile?.display_name || "")}" placeholder="${L("Choose a nickname; your real name is not required", "填写你希望使用的昵称，无需真实姓名", "ニックネームを入力（本名は不要です）")}"></div>
+          <div class="field-grid"><div class="field"><label for="profile-programme">${escapeHtml(t("programme"))} *</label><input id="profile-programme" name="programme" required maxlength="100" value="${escapeHtml(profile?.programme || "")}" placeholder="${L("e.g. SILS / School of Commerce / CJL", "例如：SILS／商学部／CJL", "例：国際教養学部（SILS）／商学部／CJL")}"></div><div class="field"><label for="profile-year">${escapeHtml(t("profileStudyStage"))} *</label><input id="profile-year" name="study_year" required maxlength="60" value="${escapeHtml(profile?.study_year || "")}" placeholder="${L("e.g. Year 2 / Spring 2026 entry", "例如：大二／2026年春入学", "例：学部2年／2026年春入学")}"></div></div>
+          <p class="hint">${L("Completing these 3 details keeps your profile off the homepage wall. You can add a bio and photo anytime in My profile.", "只填这 3 项不会把你的资料放到首页名片墙；以后随时可以在「个人名片」中补充简介和照片。", "この3項目のみの登録ではトップページに掲載されることはありません。自己紹介や写真は後からいつでも追加できます。")}</p>
           <p class="form-error error" role="alert" tabindex="-1" hidden></p>
-          <div class="form-actions"><a class="text-link" href="${escapeHtml(fullStepHref)}">${zh ? "顺便补齐简介与照片" : "Add bio & photo now too"}</a><button class="button" type="submit">${zh ? "保存并解锁完整评价" : "Save and unlock reviews"}</button></div>
+          <div class="form-actions"><a class="text-link" href="${escapeHtml(fullStepHref)}">${L("Add bio & photo now too", "顺便补齐简介与照片", "自己紹介と写真も続けて登録する")}</a><button class="button pill-cta" type="submit">${L("Save and unlock reviews", "保存并解锁完整评价", "保存してレビューを読む")}</button></div>
         </form></div>`;
     }
 
@@ -198,41 +199,47 @@ export function createIdentity({ client: db, auth, view }) {
     const hasBioAndPhotoNow = wallEligibleNow;
 
     const eyebrow = isContributeOnboarding
-      ? zh
-        ? "步骤 2 / 2 · 准备分享体验"
-        : "STEP 2 OF 2 · READY TO CONTRIBUTE"
-      : "YOUR PROFILE";
+      ? L(
+          "STEP 2 OF 2 · READY TO CONTRIBUTE",
+          "步骤 2 / 2 · 准备分享体验",
+          "STEP 2 / 2 · レビュー投稿の準備",
+        )
+      : L("YOUR PROFILE", "个人名片", "MY PROFILE");
     const title = isContributeOnboarding
-      ? zh
-        ? "补齐简介与照片，开始写评价"
-        : "Add bio & photo to contribute"
-      : zh
-        ? "个人名片"
-        : "Profile card";
+      ? L(
+          "Add bio & photo to contribute",
+          "补齐简介与照片，开始写评价",
+          "自己紹介と写真を追加して投稿へ",
+        )
+      : t("myProfile");
     const subtext = isContributeOnboarding
-      ? zh
-        ? "基础信息已保留；补齐个人简介和照片（可用插画或风景图）后，即可提交课程评价，并可选择是否在首页名片墙展示。"
-        : "Your basic details are saved. Add a short introduction and photo (portraits, illustrations, or landscapes are all welcome) to submit reviews and optionally appear on the contributor wall."
-      : zh
-        ? "基础 3 项用于解锁完整评价；补齐简介与照片（共 5 项）后可提交课程评价并选择上首页名片墙。"
-        : "The first 3 details unlock full course reviews. Add a short introduction and photo (5 total) to contribute reviews and become eligible for the homepage wall.";
+      ? L(
+          "Your basic details are saved. Add a short introduction and photo (portraits, illustrations, or landscapes are all welcome) to submit reviews and optionally appear on the contributor wall.",
+          "基础信息已保留；补齐个人简介和照片（可用插画或风景图）后，即可提交课程评价，并可选择是否在首页名片墙展示。",
+          "基本情報は保存済みです。短い自己紹介と写真（イラストや風景写真も可）を追加すると、レビュー投稿が可能になります。",
+        )
+      : L(
+          "The first 3 details unlock full course reviews. Add a short introduction and photo (5 total) to contribute reviews and become eligible for the homepage wall.",
+          "基础 3 项用于解锁完整评价；补齐简介与照片（共 5 项）后可提交课程评价并选择上首页名片墙。",
+          "最初の3項目で全レビューが閲覧可能になります。自己紹介と写真（計5項目）を登録するとレビュー投稿やカードウォール掲載が選べるようになります。",
+        );
 
-    return `<div class="page-heading"><div><p class="eyebrow">${escapeHtml(eyebrow)}</p><h1>${escapeHtml(title)}</h1><p class="subtext">${escapeHtml(subtext)}</p></div></div>
+    return `<div class="page-heading"><div><p class="eyebrow mono">${escapeHtml(eyebrow)}</p><h1>${escapeHtml(title)}</h1><p class="subtext">${escapeHtml(subtext)}</p></div></div>
       <div class="detail-layout profile-editor-layout"><section class="form-shell"><form id="profile-form" class="panel" data-profile-mode="${isContributeOnboarding ? "contribute" : "full"}">
-        <p class="hint">${fullRequired ? (zh ? "投稿前需补齐全部 5 项；相关知识基础和选课目标仍为可选。" : "All 5 details are required before submitting a review; prior knowledge and goals remain optional.") : zh ? "前 3 项为必填；补齐简介与照片后即可投稿并解锁名片墙展示。" : "The first 3 fields are required. Add a bio and photo whenever you are ready to contribute or join the wall."}</p>
-        <div class="field"><label for="profile-name">${escapeHtml(t("displayName"))} *</label><input id="profile-name" name="display_name" type="text" required maxlength="60" value="${escapeHtml(profile?.display_name || "")}" placeholder="${zh ? "填写你希望使用的昵称，无需真实姓名" : "Choose a nickname; your real name is not required"}"></div>
-        <div class="field-grid"><div class="field"><label for="profile-programme">${escapeHtml(t("programme"))} *</label><input id="profile-programme" name="programme" required maxlength="100" value="${escapeHtml(profile?.programme || "")}" placeholder="${zh ? "例如：SILS／商学部／CJL" : "e.g. SILS / School of Commerce / CJL"}"></div><div class="field"><label for="profile-year">${escapeHtml(t("profileStudyStage"))} *</label><input id="profile-year" name="study_year" required maxlength="60" value="${escapeHtml(profile?.study_year || "")}" placeholder="${zh ? "例如：大二／2026年春入学" : "e.g. Year 2 / Spring 2026 entry"}"></div></div>
-        <div class="field"><label for="profile-bio">${escapeHtml(t("bio"))}${fullRequired ? " *" : ` <span class="optional">${zh ? "投稿与上墙需填写" : "required to contribute / join wall"}</span>`}</label><textarea id="profile-bio" name="bio" ${fullRequired ? "required" : ""} maxlength="500">${escapeHtml(profile?.bio || "")}</textarea></div>
-        <p class="hint">${zh ? "以上是当前个人资料；每条评价的实际修课背景单独填写。" : "These are your current details. Enter the background for each course separately in its review."}</p>
+        <p class="hint">${fullRequired ? L("All 5 details are required before submitting a review; prior knowledge and goals remain optional.", "投稿前需补齐全部 5 项；相关知识基础和选课目标仍为可选。", "レビュー投稿には5項目すべてが必要です（事前知識と履修目的は任意）。") : L("The first 3 fields are required. Add a bio and photo whenever you are ready to contribute or join the wall.", "前 3 项为必填；补齐简介与照片后即可投稿并解锁名片墙展示。", "最初の3項目は必須です。レビューを投稿するタイミングで自己紹介と写真を追加できます。")}</p>
+        <div class="field"><label for="profile-name">${escapeHtml(t("displayName"))} *</label><input id="profile-name" name="display_name" type="text" required maxlength="60" value="${escapeHtml(profile?.display_name || "")}" placeholder="${L("Choose a nickname; your real name is not required", "填写你希望使用的昵称，无需真实姓名", "ニックネームを入力（本名は不要です）")}"></div>
+        <div class="field-grid"><div class="field"><label for="profile-programme">${escapeHtml(t("programme"))} *</label><input id="profile-programme" name="programme" required maxlength="100" value="${escapeHtml(profile?.programme || "")}" placeholder="${L("e.g. SILS / School of Commerce / CJL", "例如：SILS／商学部／CJL", "例：国際教養学部（SILS）／商学部／CJL")}"></div><div class="field"><label for="profile-year">${escapeHtml(t("profileStudyStage"))} *</label><input id="profile-year" name="study_year" required maxlength="60" value="${escapeHtml(profile?.study_year || "")}" placeholder="${L("e.g. Year 2 / Spring 2026 entry", "例如：大二／2026年春入学", "例：学部2年／2026年春入学")}"></div></div>
+        <div class="field"><label for="profile-bio">${escapeHtml(t("bio"))}${fullRequired ? " *" : ` <span class="optional">${L("required to contribute / join wall", "投稿与上墙需填写", "投稿・ウォール掲載時に必須")}</span>`}</label><textarea id="profile-bio" name="bio" ${fullRequired ? "required" : ""} maxlength="500">${escapeHtml(profile?.bio || "")}</textarea></div>
+        <p class="hint">${L("These are your current details. Enter the background for each course separately in its review.", "以上是当前个人资料；每条评价的实际修课背景单独填写。", "上記は現在のプロフィール情報です。各科目の履修背景はレビューごとに個別に入力できます。")}</p>
         ${photos.markup(view.language, { required: fullRequired })}
-        <details class="profile-background"><summary>${zh ? "补充背景（可选）" : "Additional background (optional)"}</summary><p class="hint">${zh ? "填写后也会按下方的名片公开设置展示。" : "If supplied, these details follow your profile visibility setting below."}</p><div class="field-grid"><div class="field"><label for="profile-prior">${escapeHtml(t("priorKnowledge"))}</label><textarea id="profile-prior" name="prior_knowledge" maxlength="500">${escapeHtml(profile?.prior_knowledge || "")}</textarea></div><div class="field"><label for="profile-goal">${escapeHtml(t("selectionGoal"))}</label><textarea id="profile-goal" name="selection_goal" maxlength="500">${escapeHtml(profile?.selection_goal || "")}</textarea></div></div></details>
-        <section class="profile-visibility" aria-labelledby="profile-visibility-title"><h2 id="profile-visibility-title">${zh ? "保存后的公开范围" : "Visibility after saving"}</h2>
-        <label class="check"><input type="checkbox" name="make_private" ${visibility.is_public ? "" : "checked"}><span><strong>${zh ? "不公开我的个人名片" : "Keep my profile card private"}</strong><small>${zh ? "勾选后，名片资料和照片仅本人及网站管理员可查看，也不展示在首页名片墙。" : "When checked, only you and the site administrator can view your profile details and photo. Your card stays off the homepage wall."}</small></span></label>
+        <details class="profile-background"><summary>${L("Additional background (optional)", "补充背景（可选）", "追加の背景情報（任意）")}</summary><p class="hint">${L("If supplied, these details follow your profile visibility setting below.", "填写后也会按下方的名片公开设置展示。", "入力した場合、下のプロフィール公開設定に従って表示されます。")}</p><div class="field-grid"><div class="field"><label for="profile-prior">${escapeHtml(t("priorKnowledge"))}</label><textarea id="profile-prior" name="prior_knowledge" maxlength="500">${escapeHtml(profile?.prior_knowledge || "")}</textarea></div><div class="field"><label for="profile-goal">${escapeHtml(t("selectionGoal"))}</label><textarea id="profile-goal" name="selection_goal" maxlength="500">${escapeHtml(profile?.selection_goal || "")}</textarea></div></div></details>
+        <section class="profile-visibility" aria-labelledby="profile-visibility-title"><h2 id="profile-visibility-title">${L("Visibility after saving", "保存后的公开范围", "保存後の公開範囲")}</h2>
+        <label class="check"><input type="checkbox" name="make_private" ${visibility.is_public ? "" : "checked"}><span><strong>${L("Keep my profile card private", "不公开我的个人名片", "プロフィールカードを非公開にする")}</strong><small>${L("When checked, only you and the site administrator can view your profile details and photo. Your card stays off the homepage wall.", "勾选后，名片资料和照片仅本人及网站管理员可查看，也不展示在首页名片墙。", "チェックすると、プロフィールと写真は本人とサイト管理者のみ閲覧可能になり、トップページにも掲載されません。")}</small></span></label>
         <input type="hidden" name="wall_preference" value="${visibility.show_on_wall || !visibility.is_public ? "true" : "false"}">
         <input type="checkbox" name="is_public" hidden ${visibility.is_public ? "checked" : ""}>
-        <label class="check" ${profile || !fullRequired ? "" : "hidden"}><input type="checkbox" name="show_on_wall" data-preferred="${visibility.show_on_wall}" ${visibility.show_on_wall && hasBioAndPhotoNow ? "checked" : ""} ${visibility.is_public && hasBioAndPhotoNow ? "" : "disabled"}><span>${zh ? "在首页名片墙展示（需补齐简介与照片共 5 项）" : "Show on the homepage wall (requires bio & photo — all 5 details)"}</span></label>
-        <p id="profile-visibility-status" class="notice" role="status"></p><p class="hint">${zh ? "无论是否公开，网站管理员都可查看你已保存的资料和照片。每条课程评价仍可单独选择匿名。" : "The site administrator can view your saved details and photo whether your card is public or private. Each course review can still be anonymous."}</p></section>
-        <p class="form-error error" role="alert" tabindex="-1" hidden></p><div class="form-actions"><a class="text-link" href="./#/browse">${zh ? "先浏览课程" : "Browse courses for now"}</a><button class="button secondary" type="button" data-photo-action="preview">${zh ? "预览公开效果" : "Preview public appearance"}</button><button class="button" type="submit">${escapeHtml(isContributeOnboarding ? (zh ? "保存并继续写评价" : "Save and continue") : t("save"))}</button></div>
+        <label class="check" ${profile || !fullRequired ? "" : "hidden"}><input type="checkbox" name="show_on_wall" data-preferred="${visibility.show_on_wall}" ${visibility.show_on_wall && hasBioAndPhotoNow ? "checked" : ""} ${visibility.is_public && hasBioAndPhotoNow ? "" : "disabled"}><span>${L("Show on the homepage wall (requires bio & photo — all 5 details)", "在首页名片墙展示（需补齐简介与照片共 5 项）", "トップページのカードウォールに掲載する（全5項目の入力が必要）")}</span></label>
+        <p id="profile-visibility-status" class="notice" role="status"></p><p class="hint">${L("The site administrator can view your saved details and photo whether your card is public or private. Each course review can still be anonymous.", "无论是否公开，网站管理员都可查看你已保存的资料和照片。每条课程评价仍可单独选择匿名。", "公開・非公開にかかわらず管理者は保存内容を確認できます。各レビューは個別に匿名投稿を選べます。")}</p></section>
+        <p class="form-error error" role="alert" tabindex="-1" hidden></p><div class="form-actions"><a class="text-link" href="./#/browse">${L("Browse courses for now", "先浏览课程", "まずは授業を探す")}</a><button class="button secondary" type="button" data-photo-action="preview">${L("Preview public appearance", "预览公开效果", "公開表示をプレビュー")}</button><button class="button pill-cta" type="submit">${escapeHtml(isContributeOnboarding ? L("Save and continue", "保存并继续写评价", "保存して投稿へ進む") : t("save"))}</button></div>
       </form></section><aside>${photos.previewMarkup(view.language)}</aside></div>`;
   }
 
@@ -273,7 +280,19 @@ export function createIdentity({ client: db, auth, view }) {
       [t("priorKnowledge"), data.prior_knowledge],
       [t("selectionGoal"), data.selection_goal],
     ].filter(([, value]) => value);
-    main.innerHTML = `<div class="crumb"><a href="./#/browse">${escapeHtml(t("browse"))}</a><span>›</span><span>${escapeHtml(t("profile"))}</span></div><section class="public-person"><span class="person-avatar">${avatar ? `<img src="${escapeHtml(avatar)}" alt="" style="${photos.style(data.photo_crops?.avatar)}">` : escapeHtml((data.display_name || "?").slice(0, 1).toUpperCase())}</span><p class="eyebrow">${view.language === "zh" ? "公开名片 · 作者自述" : "PUBLIC PROFILE · AUTHOR-REPORTED"}</p><h1>${escapeHtml(data.display_name || t("anonymous"))}</h1>${data.bio ? `<p class="subtext">${escapeHtml(data.bio)}</p>` : ""}<dl class="context-grid">${fields.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl><p class="small">${escapeHtml(t("contextAuthor"))}</p>${person?.review_ids?.length ? `<a class="button secondary" href="./#/browse?author=${encodeURIComponent(id)}">${view.language === "zh" ? "查看课程体验" : "Explore course experiences"} · ${person.review_ids.length}</a>` : ""}</section>`;
+    const eyebrowText =
+      view.language === "zh"
+        ? "公开名片 · 作者自述"
+        : view.language === "ja"
+          ? "公開プロフィール · 自己申告"
+          : "PUBLIC PROFILE · AUTHOR-REPORTED";
+    const exploreLabel =
+      view.language === "zh"
+        ? "查看课程体验"
+        : view.language === "ja"
+          ? "投稿したレビューを見る"
+          : "Explore course experiences";
+    main.innerHTML = `<div class="crumb"><a href="./#/browse">${escapeHtml(t("browse"))}</a><span>›</span><span>${escapeHtml(t("profile"))}</span></div><section class="public-person"><span class="person-avatar">${avatar ? `<img src="${escapeHtml(avatar)}" alt="" style="${photos.style(data.photo_crops?.avatar)}">` : escapeHtml((data.display_name || "?").slice(0, 1).toUpperCase())}</span><p class="eyebrow mono">${escapeHtml(eyebrowText)}</p><h1>${escapeHtml(data.display_name || t("anonymous"))}</h1>${data.bio ? `<p class="subtext">${escapeHtml(data.bio)}</p>` : ""}<dl class="context-grid">${fields.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl><p class="small">${escapeHtml(t("contextAuthor"))}</p>${person?.review_ids?.length ? `<a class="button secondary pill-btn" href="./#/browse?author=${encodeURIComponent(id)}">${exploreLabel} · ${person.review_ids.length}</a>` : ""}</section>`;
   }
 
   function toggleWallChoice() {
@@ -295,11 +314,17 @@ export function createIdentity({ client: db, auth, view }) {
           : !wallEligible
             ? "保存后名片可公开访问；补齐个人简介与照片（共 5 项）后才会具备首页名片墙展示资格。"
             : `保存后，名片资料和照片对所有访客公开${wall.checked ? "，并展示在首页名片墙" : "，不展示在首页名片墙"}。`
-        : !isPublic
-          ? "After saving, only you and the site administrator can view your profile details and photo."
-          : !wallEligible
-            ? "Your profile can be public after saving, but it stays off the homepage wall until both bio and photo (all 5 details) are completed."
-            : `After saving, all visitors can view your profile details and photo${wall.checked ? ", including on the homepage wall" : "; your card stays off the homepage wall"}.`;
+        : view.language === "ja"
+          ? !isPublic
+            ? "保存後、プロフィール詳細と写真は本人とサイト管理者のみ閲覧可能になります。"
+            : !wallEligible
+              ? "保存後にプロフィールは公開されますが、トップページのウォール掲載には自己紹介と写真（計5項目）が必要です。"
+              : `保存後、プロフィールと写真はすべての訪問者に公開されます（トップページ掲載：${wall.checked ? "あり" : "なし"}）。`
+          : !isPublic
+            ? "After saving, only you and the site administrator can view your profile details and photo."
+            : !wallEligible
+              ? "Your profile can be public after saving, but it stays off the homepage wall until both bio and photo (all 5 details) are completed."
+              : `After saving, all visitors can view your profile details and photo${wall.checked ? ", including on the homepage wall" : "; your card stays off the homepage wall"}.`;
   }
 
   async function handleProfileSubmit(form, values = new FormData(form)) {
@@ -324,12 +349,19 @@ export function createIdentity({ client: db, auth, view }) {
         study_year: String(values.get("study_year") || "").trim(),
       };
       if (!profilePolicy.readingComplete(basics)) {
+        const sep = view.language === "zh" || view.language === "ja" ? "・" : ", ";
+        const prefix =
+          view.language === "zh"
+            ? "请补齐："
+            : view.language === "ja"
+              ? "未入力の項目："
+              : "Please complete: ";
         throw new Error(
-          (view.language === "zh" ? "请补齐：" : "Please complete: ") +
+          prefix +
             profilePolicy
               .readingMissing(basics)
               .map((key) => labels[key])
-              .join(view.language === "zh" ? "、" : ", "),
+              .join(sep),
         );
       }
       const payload = {
@@ -378,23 +410,36 @@ export function createIdentity({ client: db, auth, view }) {
         ? "selected"
         : profile?.avatar_path;
 
+    const sep = view.language === "zh" || view.language === "ja" ? "・" : ", ";
     if (mode === "contribute") {
       if (!profilePolicy.complete(requiredProfile)) {
+        const prefix =
+          view.language === "zh"
+            ? "投稿前请补齐："
+            : view.language === "ja"
+              ? "投稿前に必要な項目："
+              : "Complete to contribute: ";
         throw new Error(
-          (view.language === "zh" ? "投稿前请补齐：" : "Complete to contribute: ") +
+          prefix +
             profilePolicy
               .missing(requiredProfile)
               .map((key) => labels[key])
-              .join(view.language === "zh" ? "、" : ", "),
+              .join(sep),
         );
       }
     } else if (!profilePolicy.readingComplete(requiredProfile)) {
+      const prefix =
+        view.language === "zh"
+          ? "请补齐："
+          : view.language === "ja"
+            ? "未入力の項目："
+            : "Please complete: ";
       throw new Error(
-        (view.language === "zh" ? "请补齐：" : "Please complete: ") +
+        prefix +
           profilePolicy
             .readingMissing(requiredProfile)
             .map((key) => labels[key])
-            .join(view.language === "zh" ? "、" : ", "),
+            .join(sep),
       );
     }
 
@@ -412,7 +457,9 @@ export function createIdentity({ client: db, auth, view }) {
       throw new Error(
         view.language === "zh"
           ? "照片仍在读取，请稍候再保存。"
-          : "Your photo is still loading. Please wait before saving.",
+          : view.language === "ja"
+            ? "写真を読み込み中です。少し待ってから保存してください。"
+            : "Your photo is still loading. Please wait before saving.",
       );
     const draft = photoDraft;
     let avatarPath = draft?.removed ? null : profile?.avatar_path || null;

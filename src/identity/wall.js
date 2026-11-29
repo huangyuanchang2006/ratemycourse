@@ -1,3 +1,5 @@
+import { photos } from "./photos.js";
+
 export const wallPresentation = (() => {
   "use strict";
   const escape = (value) =>
@@ -19,6 +21,7 @@ export const wallPresentation = (() => {
       term: "SILS 25Fall",
       image: "richard-portrait-web.jpg",
       zh: "人文历史方向，跨学科课程体验",
+      ja: "人文学・歴史・学際系科目の履修体験",
       en: "Humanities, history, and interdisciplinary courses",
       wechat: "KatsuragiZakura",
       instagram: "katsuragizakura",
@@ -29,6 +32,7 @@ export const wallPresentation = (() => {
       term: "SILS 26Spring",
       image: "chambers-portrait-web.jpg",
       zh: "商业、经济课程，小组合作与选课工具",
+      ja: "ビジネス・経済系科目、グループワーク、履修計画ツール",
       en: "Business, Economics, group work, and course-planning tools",
       wechat: "Chambers0603",
       instagram: "chambers_s_s",
@@ -41,6 +45,7 @@ export const wallPresentation = (() => {
       term: "SILS 26Spring",
       image: "cindy-portrait-web.png",
       zh: "商科、国际关系课程；人际交往、环境适应能力",
+      ja: "ビジネス・国際関係科目、対人スキルと新しい環境への適応",
       en: "Business, International Relations, people skills, and adapting to new environments",
       wechat: "im_Cccccindyyyyy",
       instagram: "im_ccccindyyyyyyy",
@@ -48,6 +53,7 @@ export const wallPresentation = (() => {
   ];
   function buildPeople(data = {}, language = "en", assetBase = "./assets/") {
     const zh = language === "zh",
+      ja = language === "ja",
       replaced = new Set(data.replaced_legacy_keys || []),
       seen = new Set();
     const people = legacy
@@ -89,8 +95,14 @@ export const wallPresentation = (() => {
                 profile.bio ||
                 (zh
                   ? "作者尚未填写简介。"
-                  : "This contributor has not added a bio yet."),
-              imageUrl: profile.avatar_url || "",
+                  : ja
+                    ? "自己紹介はまだ入力されていません。"
+                    : "This contributor has not added a bio yet."),
+              imageUrl:
+                profile.avatar_url ||
+                (profile.avatar_path && previous.image
+                  ? assetBase + previous.image
+                  : ""),
               photoCrop: profile.photo_crops?.wall,
             };
       people.push({
@@ -113,6 +125,8 @@ export const wallPresentation = (() => {
     } = {},
   ) {
     const zh = language === "zh",
+      ja = language === "ja",
+      say = (en, cn, jp) => (zh ? cn : ja ? jp : en),
       people = buildPeople(data, language, assetBase);
     const card = (p) => {
       const name = escape(p.name),
@@ -120,24 +134,53 @@ export const wallPresentation = (() => {
       const profileUrl = p.profileId
         ? `./#/people/${encodeURIComponent(p.profileId)}`
         : "";
+      const cropStyle = p.photoCrop
+        ? (photos || globalThis.SILS_PHOTO)?.style(p.photoCrop, "wall") || ""
+        : "";
       const photo = p.imageUrl
-        ? `<img src="${escape(p.imageUrl)}" alt="${name}" width="344" height="208" loading="lazy" ${p.photoCrop ? `style="${escape(globalThis.SILS_PHOTO?.style(p.photoCrop, "wall") || "")}"` : ""}>`
+        ? `<img src="${escape(p.imageUrl)}" alt="${name}" width="344" height="208" loading="eager" decoding="sync"${cropStyle ? ` style="${escape(cropStyle)}"` : ""}>`
         : "";
       const contacts = [
         p.wechat
-          ? `<button type="button" data-wechat="${escape(p.wechat)}" aria-label="${zh ? "复制" : "Copy"} ${name} WeChat">${zh ? "微信" : "WeChat"}</button>`
+          ? `<button type="button" data-wechat="${escape(p.wechat)}" aria-label="${say("Copy", "复制", "コピー")} ${name} WeChat">${say("WeChat", "微信", "WeChat")}</button>`
           : "",
         p.instagram
           ? `<a href="https://www.instagram.com/${encodeURIComponent(p.instagram)}/" target="_blank" rel="noreferrer">Instagram ↗</a>`
           : "",
         p.xhs
-          ? `<a href="https://www.xiaohongshu.com/search_result?keyword=Chambers%E5%9C%A8%E4%B8%9C%E4%BA%AC" target="_blank" rel="noreferrer">${zh ? "小红书" : "Xiaohongshu"} ↗</a>`
+          ? `<a href="https://www.xiaohongshu.com/search_result?keyword=Chambers%E5%9C%A8%E4%B8%9C%E4%BA%AC" target="_blank" rel="noreferrer">${say("Xiaohongshu", "小红书", "小紅書")} ↗</a>`
           : "",
       ].join("");
-      return `<article class="namecard${p.author ? " namecard--author" : ""}" data-wall-key="${escape(p.wallKey)}"><div class="namecard__portrait${p.photoCrop ? " namecard__portrait--framed" : ""}">${photo}<span class="namecard__initial" ${photo ? "hidden" : ""}>${initial}</span></div><div class="namecard__body"><p class="namecard__role">${p.author ? (zh ? "网站作者" : "Website creator") : zh ? "课程分享者" : "Course contributor"}</p><h3>${profileUrl ? `<a href="${profileUrl}">${name}</a>` : name}</h3><p class="namecard__term">${escape(p.term)}</p><p class="namecard__focus">${escape(p.focus)}</p>${profileUrl ? `<a class="text-link namecard__profile" href="${profileUrl}">${zh ? "查看公开名片" : "View profile card"} ↗</a>` : ""}${contacts ? `<div class="namecard__contacts">${contacts}</div>` : ""}${!p.profileId || p.reviewIds.length ? `<button class="namecard__action" type="button" data-wall-courses="${escape(p.wallKey)}"><span>${zh ? "查看课程体验" : "Explore course experiences"}${p.profileId ? ` · ${p.reviewIds.length}` : ""}</span><span aria-hidden="true">↗</span></button>` : `<p class="small">${zh ? "暂无署名公开体验" : "No attributed public experiences yet"}</p>`}</div></article>`;
+      const portraitFrame = photo
+        ? `<div class="namecard__portrait${p.photoCrop ? " namecard__portrait--framed" : ""}">${photo}</div>`
+        : "";
+      return `<article class="namecard${p.author ? " namecard--author" : ""}${photo ? "" : " namecard--no-photo"}" data-wall-key="${escape(p.wallKey)}">${portraitFrame}<div class="namecard__body"><div class="namecard__header"><span class="namecard__monogram" aria-hidden="true">${initial}</span><div class="namecard__heading"><p class="namecard__role">${p.author ? say("Website creator", "网站作者", "サイト制作者") : say("Course contributor", "课程分享者", "レビュー投稿者")}</p><h3>${profileUrl ? `<a href="${profileUrl}">${name}</a>` : name}</h3>${p.term ? `<p class="namecard__term">${escape(p.term)}</p>` : ""}</div></div><p class="namecard__focus">${escape(p.focus)}</p>${profileUrl ? `<a class="text-link namecard__profile" href="${profileUrl}">${say("View profile card", "查看公开名片", "プロフィールを見る")} ↗</a>` : ""}${contacts ? `<div class="namecard__contacts">${contacts}</div>` : ""}${!p.profileId || p.reviewIds.length ? `<button class="namecard__action" type="button" data-wall-courses="${escape(p.wallKey)}"><span>${say("Explore course experiences", "查看课程体验", "履修体験を見る")}${p.profileId ? ` · ${p.reviewIds.length}` : ""}</span><span aria-hidden="true">↗</span></button>` : `<p class="small">${say("No attributed public experiences yet", "暂无署名公开体验", "署名付きの公開レビューはまだありません")}</p>`}</div></article>`;
     };
+    function collapseBrokenPortrait(image) {
+      const cardEl = image?.closest(".namecard");
+      if (!cardEl) return false;
+      const key = cardEl.dataset.wallKey;
+      const targets = key
+        ? [...host.querySelectorAll(".namecard")].filter(
+            (node) => node.dataset.wallKey === key,
+          )
+        : [cardEl];
+      targets.forEach((node) => {
+        node.classList.add("namecard--no-photo");
+        const frame = node.querySelector(".namecard__portrait");
+        if (frame) frame.hidden = true;
+      });
+      return true;
+    }
+    function imageError(event) {
+      const image = event.target;
+      if (image?.tagName === "IMG" && image.closest(".namecard__portrait")) {
+        if (collapseBrokenPortrait(image)) setup();
+      }
+    }
+    host.addEventListener("error", imageError, true);
     host.className = "namecard-wall";
-    host.innerHTML = `<div class="namecard-wall__head"><div><h2>${zh ? "看见体验背后的人" : "Meet the people behind the perspectives"}</h2><p class="namecard-wall__intro">${zh ? "不同的基础、兴趣和选课目标，带来不同的课程体验。" : "Different backgrounds, interests, and goals shape every course experience."}</p></div><button class="namecard-wall__toggle" type="button" aria-pressed="false">${zh ? "暂停滚动" : "Pause motion"}</button></div><div class="namecard-wall__viewport" tabindex="0" role="region" aria-label="${zh ? "课程分享者名片，可横向滚动" : "Course contributors, scroll horizontally"}"><div class="namecard-wall__track">${people.map(card).join("")}</div></div>${people.length ? "" : `<p class="namecard-wall__status">${zh ? "暂时没有公开展示的名片。" : "No contributor cards are currently on display."}</p>`}<p class="namecard-wall__status" aria-live="polite"></p>`;
+    host.innerHTML = `<div class="namecard-wall__head"><div><h2>${say("Meet the people behind the perspectives", "看见体验背后的人", "レビューの向こうにいる学生たち")}</h2><p class="namecard-wall__intro">${say("Different backgrounds, interests, and goals shape every course experience.", "不同的基础、兴趣和选课目标，带来不同的课程体验。", "それぞれの専攻・関心・履修目的が、授業の見え方を形づくります。")}</p></div><button class="namecard-wall__toggle" type="button" aria-pressed="false">${say("Pause motion", "暂停滚动", "自動スクロール停止")}</button></div><div class="namecard-wall__viewport" tabindex="0" role="region" aria-label="${say("Course contributors, scroll horizontally", "课程分享者名片，可横向滚动", "投稿者カード一覧（横スクロール可）")}"><div class="namecard-wall__track">${people.map(card).join("")}</div></div>${people.length ? "" : `<p class="namecard-wall__status">${say("No contributor cards are currently on display.", "暂时没有公开展示的名片。", "現在公開中のカードはありません。")}</p>`}<p class="namecard-wall__status" aria-live="polite"></p>`;
     const viewport = host.querySelector(".namecard-wall__viewport"),
       track = host.querySelector(".namecard-wall__track"),
       toggle = host.querySelector(".namecard-wall__toggle"),
@@ -167,6 +210,12 @@ export const wallPresentation = (() => {
             return clone;
           })
         : [];
+    host.querySelectorAll(".namecard__portrait img").forEach((img) => {
+      img.loading = "eager";
+      img.decoding = "sync";
+      if (img.complete && img.naturalWidth === 0) collapseBrokenPortrait(img);
+      img.decode?.().catch(() => {});
+    });
     function setup() {
       const manual = mobile.matches || reduced.matches || originals.length < 2;
       clones.forEach((c) => (c.hidden = manual));
@@ -227,12 +276,8 @@ export const wallPresentation = (() => {
       host.dataset.motionPaused = String(paused);
       toggle.setAttribute("aria-pressed", String(paused));
       toggle.textContent = paused
-        ? zh
-          ? "继续滚动"
-          : "Resume motion"
-        : zh
-          ? "暂停滚动"
-          : "Pause motion";
+        ? say("Resume motion", "继续滚动", "スクロール再開")
+        : say("Pause motion", "暂停滚动", "自動スクロール停止");
     }
     function pause() {
       paused = !paused;
@@ -252,19 +297,12 @@ export const wallPresentation = (() => {
       try {
         await navigator.clipboard.writeText(button.dataset.wechat);
         status.textContent =
-          (zh ? "已复制微信号：" : "WeChat ID copied: ") +
+          say("WeChat ID copied: ", "已复制微信号：", "WeChat ID をコピーしました：") +
           button.dataset.wechat;
       } catch {
         status.textContent =
-          (zh ? "请手动复制微信号：" : "Copy this WeChat ID: ") +
+          say("Copy this WeChat ID: ", "请手动复制微信号：", "WeChat ID をコピーしてください：") +
           button.dataset.wechat;
-      }
-    }
-    function imageError(event) {
-      const image = event.target;
-      if (image.tagName === "IMG" && image.closest(".namecard__portrait")) {
-        image.hidden = true;
-        image.nextElementSibling.hidden = false;
       }
     }
     viewport.addEventListener("mouseenter", over);
@@ -273,7 +311,6 @@ export const wallPresentation = (() => {
     viewport.addEventListener("focusout", blur);
     toggle.addEventListener("click", pause);
     host.addEventListener("click", click);
-    host.addEventListener("error", imageError, true);
     updatePause();
     const observer = new IntersectionObserver((entries) => {
       visible = entries.some((entry) => entry.isIntersecting);

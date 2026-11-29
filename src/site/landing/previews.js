@@ -7,9 +7,11 @@ export const COURSE_PREVIEWS = Object.freeze([
     key: "comprehensive-japanese-4",
     courseId: "ee944749-66f8-46b2-9602-2ef33c2ca42a",
     titleEn: "Comprehensive Japanese 4",
+    titleJa: "総合日本語4",
     titleZh: "Comprehensive Japanese 4",
     provider: "CJL",
     languageEn: "Japanese",
+    languageJa: "日本語",
     languageZh: "日语",
     reviews: [
       {
@@ -36,9 +38,11 @@ export const COURSE_PREVIEWS = Object.freeze([
     key: "manga-anime-japanese-5",
     courseId: "125a09c8-27a5-4fd0-95eb-14e656b3ca4b",
     titleEn: "Learning Japanese through Manga and Anime 5",
+    titleJa: "漫画・アニメから学ぶ日本語学習法5",
     titleZh: "漫画・アニメから学ぶ日本語学習法5",
     provider: "CJL",
     languageEn: "Japanese",
+    languageJa: "日本語",
     languageZh: "日语",
     reviews: [
       {
@@ -56,9 +60,11 @@ export const COURSE_PREVIEWS = Object.freeze([
     key: "introductory-data-science-02",
     courseId: "dda6db05-5c0f-4fa1-8013-6c3bf80294a5",
     titleEn: "Introductory Data Science 02",
+    titleJa: "Introductory Data Science 02",
     titleZh: "Introductory Data Science 02",
     provider: "SILS",
     languageEn: "English",
+    languageJa: "英語",
     languageZh: "英语",
     reviews: [
       {

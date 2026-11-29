@@ -2,80 +2,135 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A free Waseda course registration guide for all 13 undergraduate schools, JCulP and CJL, with official sources.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="A free Waseda course registration guide for all 13 undergraduate schools, GEC, JCulP and CJL, with official sources.">
   <title>Registration guide · RateMyCourse</title>
-  <link rel="stylesheet" href="src/site/workspace.css?v=20261101-architecture-1">
-  <script type="module" src="src/site/guide.js?v=20261101-architecture-1"></script>
+  <link rel="stylesheet" href="src/site/workspace.css?v=20261129-b1b">
+  <script type="module" src="src/site/guide.js?v=20261129-b1b"></script>
 </head>
 <body class="guide-page">
 
-<a class="skip" href="#main" data-zh="跳到主要内容" data-en="Skip to main content">Skip to main content</a>
-<header class="site-header"><a class="brand" href="./#/browse" aria-label="RateMyCourse"><span>RateMyCourse<small>Course experiences</small></span></a><nav aria-label="RateMyCourse">
-<a href="./#/browse" data-zh="课程浏览" data-en="Browse courses">Browse courses</a><a href="guide.html" aria-current="page" data-zh="选课指南" data-en="Registration guide">Registration guide</a><a href="./#/browse?section=contributors" data-zh="分享者" data-en="Contributors">Contributors</a><a href="./#/mine" data-zh="我的投稿" data-en="My contributions">My contributions</a><a href="./#/profile" data-zh="个人名片" data-en="Profile card">Profile card</a>
-</nav><div class="community-actions"><button class="quiet" id="language-toggle" type="button" hidden>中文</button></div></header><main class="page shell" id="main" tabindex="-1"><section class="guide-intro"><p class="eyebrow">WASEDA UNIVERSITY · FREE GUIDE</p>
-<h1  data-zh="选课前，先找到正确的入口。" data-en="Before you register, find your starting point.">Before you register, find your starting point.</h1>
-<p class="subtext" data-zh="按自己的学部与项目核对官方说明，再结合修课体验做选择。本指南免费，无需登录。" data-en="Check the official instructions for your school and programme, then use student experiences to inform your choices. This guide is free, with no sign-in required.">Check the official instructions for your school and programme, then use student experiences to inform your choices. This guide is free, with no sign-in required.</p>
+<a class="skip" href="#main" data-en="Skip to main content" data-ja="本文へスキップ" data-zh="跳到主要内容">Skip to main content</a>
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <div class="header-brand-group">
+      <a class="brand" href="./" aria-label="RateMyCourse home">
+        <span class="brand-wordmark" lang="en">RateMyCourse</span>
+      </a>
+      <div class="header-dropdown school-switcher" data-dropdown="school">
+        <button class="school-pill" type="button" data-dropdown-trigger="school" aria-haspopup="dialog" aria-expanded="false" aria-controls="school-popover">
+          <span class="school-dot" aria-hidden="true"></span>
+          <span data-school-short data-en="Waseda" data-ja="早稲田" data-zh="早稻田">Waseda</span>
+          <span class="dropdown-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="header-popover school-popover" id="school-popover" role="dialog" aria-labelledby="school-popover-title" hidden>
+          <p class="popover-eyebrow" id="school-popover-title" data-en="ACTIVE CAMPUS" data-ja="対象大学" data-zh="当前上线院校">ACTIVE CAMPUS</p>
+          <div class="school-active-row">
+            <strong data-en="Waseda University" data-ja="早稲田大学" data-zh="早稻田大学">Waseda University</strong>
+            <span class="pill bay" data-en="Live" data-ja="公開中" data-zh="已上线">Live</span>
+          </div>
+          <p class="popover-note" data-en="All 13 undergraduate schools, GEC Open Courses, CJL &amp; JCulP. Planned expansion to Japan SGU Type A universities in 2027." data-ja="全13学部・GEC全学オープン科目・CJL・JCulPに対応。2027年に日本のSGUタイプA大学への拡大を予定しています。" data-zh="已覆盖早大全部 13 个本科学部、GEC 全校开放课、CJL 与 JCulP；计划于 2027 年扩展至日本 SGU A 类高校。">All 13 undergraduate schools, GEC Open Courses, CJL &amp; JCulP. Planned expansion to Japan SGU Type A universities in 2027.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-drawer" id="site-navigation">
+      <nav class="header-nav" aria-label="RateMyCourse navigation">
+        <a href="./#/browse" data-en="Browse" data-ja="授業を探す" data-zh="浏览课程">Browse</a>
+        <a href="./#/saved" data-en="My semester" data-ja="マイセメスター" data-zh="我的学期">My semester</a>
+        <a href="./#/about" data-en="About" data-ja="概要" data-zh="关于">About</a>
+        <a href="guide.html" aria-current="page" data-en="Guide" data-ja="履修ガイド" data-zh="选课指南">Guide</a>
+      </nav>
+      <div class="community-actions">
+        <a class="button pill-cta write-review-btn" href="./#/share" data-en="Write a review" data-ja="レビューを書く" data-zh="写评价">Write a review</a>
+        <a class="button secondary compact pill-btn" href="./#/browse" data-en="Sign in" data-ja="ログイン" data-zh="登录">Sign in</a>
+      </div>
+    </div>
+
+    <div class="header-utilities">
+      <div class="header-dropdown lang-switcher" data-dropdown="lang">
+        <button class="lang-pill" id="language-toggle" type="button" data-dropdown-trigger="lang" aria-haspopup="menu" aria-expanded="false" aria-controls="workspace-lang-popover" aria-label="Choose language">
+          <span data-lang-current>EN</span>
+          <span class="dropdown-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="header-popover lang-popover" id="workspace-lang-popover" role="menu" aria-label="Interface language" hidden>
+          <button class="popover-item" type="button" role="menuitemradio" data-lang-select="en" aria-checked="true"><span>English</span><small>EN</small></button>
+          <button class="popover-item" type="button" role="menuitemradio" data-lang-select="ja" aria-checked="false"><span>日本語</span><small>JA</small></button>
+          <button class="popover-item" type="button" role="menuitemradio" data-lang-select="zh" aria-checked="false"><span>中文</span><small>ZH</small></button>
+        </div>
+      </div>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-navigation" aria-expanded="false" aria-label="Menu">
+        <svg class="icon-menu" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <svg class="icon-close" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="page shell" id="main" tabindex="-1"><section class="guide-intro"><p class="eyebrow" data-en="WASEDA UNIVERSITY · FREE GUIDE" data-ja="早稲田大学 · 無料履修ガイド" data-zh="早稻田大学 · 免费选课指南">WASEDA UNIVERSITY · FREE GUIDE</p>
+<h1 data-en="Before you register, find your starting point." data-ja="科目登録の前に、正しい出発点を確認しよう。" data-zh="选课前，先找到正确的入口。">Before you register, find your starting point.</h1>
+<p class="subtext" data-en="Check the official instructions for your school and programme, then use student experiences to inform your choices. This guide is free, with no sign-in required." data-ja="所属学部・プログラムの公式案内を確認した上で、学生の履修体験を参考にしましょう。このガイドはログイン不要・無料で閲覧できます。" data-zh="按自己的学部与项目核对官方说明，再结合修课体验做选择。本指南免费，无需登录。">Check the official instructions for your school and programme, then use student experiences to inform your choices. This guide is free, with no sign-in required.</p>
 <div class="guide-jumps">
-<a class="button secondary compact" href="#checklist" data-zh="选课前检查" data-en="Before you register">Before you register</a>
-<a class="button secondary compact" href="#programmes" data-zh="学部／项目入口" data-en="Programme links">Programme links</a>
+<a class="button secondary compact pill-btn" href="#checklist" data-en="Before you register" data-ja="登録前のチェック" data-zh="选课前检查">Before you register</a>
+<a class="button secondary compact pill-btn" href="#programmes" data-en="Programme links" data-ja="学部・プログラム別リンク" data-zh="学部／项目入口">Programme links</a>
 </div></section><section class="guide-section" id="checklist">
-<h2  data-zh="选课前检查" data-en="Before you register">Before you register</h2>
+<h2 data-en="Before you register" data-ja="科目登録前の4つのチェック" data-zh="选课前检查">Before you register</h2>
 <ol class="guide-checklist">
 <li>
-<h3  data-zh="确认自己的项目" data-en="Identify your programme">Identify your programme</h3>
-<p  data-zh="区分学部、入学年份与学习项目。SILS 学位生与交换／一年项目的要求可能不同。" data-en="Identify your school, entry year, and study programme. SILS degree and exchange / one-year students may have different requirements.">Identify your school, entry year, and study programme. SILS degree and exchange / one-year students may have different requirements.</p>
+<h3 data-en="Identify your programme" data-ja="自分の所属プログラムを確認する" data-zh="确认自己的项目">Identify your programme</h3>
+<p data-en="Identify your school, entry year, and study programme. SILS degree and exchange / one-year students may have different requirements." data-ja="所属学部・入学年度・課程を区別してください。SILS の正規生と交換・1年制留学生では履修ルールが異なる場合があります。" data-zh="区分学部、入学年份与学习项目。SILS 学位生与交换／一年项目的要求可能不同。">Identify your school, entry year, and study programme. SILS degree and exchange / one-year students may have different requirements.</p>
 </li>
 <li>
-<h3  data-zh="查看本学期注册说明" data-en="Check this term’s instructions">Check this term’s instructions</h3>
-<p  data-zh="从适用的官方页面查看注册轮次、截止时间、结果公布和取消规则；不要沿用往年的日期。" data-en="Use the applicable official page for registration rounds, deadlines, results, and cancellation rules. Avoid relying on dates from a previous year.">Use the applicable official page for registration rounds, deadlines, results, and cancellation rules. Avoid relying on dates from a previous year.</p>
+<h3 data-en="Check this term’s instructions" data-ja="今学期の公式案内を確認する" data-zh="查看本学期注册说明">Check this term’s instructions</h3>
+<p data-en="Use the applicable official page for registration rounds, deadlines, results, and cancellation rules. Avoid relying on dates from a previous year." data-ja="登録期間（1次〜3次）、締切、抽選結果発表、取消可否は必ず今学期の公式ページで確認し、過年度の日程に頼らないでください。" data-zh="从适用的官方页面查看注册轮次、截止时间、结果公布和取消规则；不要沿用往年的日期。">Use the applicable official page for registration rounds, deadlines, results, and cancellation rules. Avoid relying on dates from a previous year.</p>
 </li>
 <li>
-<h3  data-zh="核对课程是否适用" data-en="Check the course details">Check the course details</h3>
-<p  data-zh="在当学期 Syllabus 中核对教师、语言、先修要求、时间和考核；学分如何计入毕业要求，请查看自己的 Guidebook。" data-en="Read the current syllabus for the instructor, language, prerequisites, timetable, and assessment. Check your own guidebook for how credits count toward your degree.">Read the current syllabus for the instructor, language, prerequisites, timetable, and assessment. Check your own guidebook for how credits count toward your degree.</p>
+<h3 data-en="Check the course details" data-ja="当学期のシラバスで詳細を確認する" data-zh="核对课程是否适用">Check the course details</h3>
+<p data-en="Read the current syllabus for the instructor, language, prerequisites, timetable, and assessment. Check your own guidebook for how credits count toward your degree." data-ja="最新のシラバスで担当教員・使用言語・履修条件・曜日時限・成績評価方法を確認し、卒業単位への算入区分は学部要項（Guidebook）で確認してください。" data-zh="在当学期 Syllabus 中核对教师、语言、先修要求、时间和考核；学分如何计入毕业要求，请查看自己的 Guidebook。">Read the current syllabus for the instructor, language, prerequisites, timetable, and assessment. Check your own guidebook for how credits count toward your degree.</p>
 </li>
 <li>
-<h3  data-zh="带着背景阅读体验" data-en="Read experiences in context">Read experiences in context</h3>
-<p  data-zh="比较作者的修读学期、基础与选课目标。Workload 1–5 是个人投入感受；具体资格或规则不清楚时，向所属学部确认。" data-en="Compare the term taken, prior knowledge, and selection goal. Workload from 1 to 5 reflects a personal experience. Ask your school when eligibility or rules are unclear.">Compare the term taken, prior knowledge, and selection goal. Workload from 1 to 5 reflects a personal experience. Ask your school when eligibility or rules are unclear.</p>
+<h3 data-en="Read experiences in context" data-ja="書き手の背景とあわせて体験を読む" data-zh="带着背景阅读体验">Read experiences in context</h3>
+<p data-en="Compare the term taken, prior knowledge, and selection goal. Workload from 1 to 5 reflects a personal experience. Ask your school when eligibility or rules are unclear." data-ja="履修時期・前提知識・履修目的を見比べてください。負荷（1〜5）は個人の体感です。履修資格やルールが不明な場合は所属学部事務所へ確認してください。" data-zh="比较作者的修读学期、基础与选课目标。Workload 1–5 是个人投入感受；具体资格或规则不清楚时，向所属学部确认。">Compare the term taken, prior knowledge, and selection goal. Workload from 1 to 5 reflects a personal experience. Ask your school when eligibility or rules are unclear.</p>
 </li>
 </ol></section><section class="guide-section" id="programmes">
-<h2  data-zh="按学部／项目查看官方资料" data-en="Official sources by programme">Official sources by programme</h2>
-<p class="small" data-zh="涵盖早稻田全部 13 个本科学部，另保留 JCulP 与 CJL。可查看官方资料、浏览本学部课程，或添加尚未收录的课程体验。" data-en="All 13 Waseda undergraduate schools, plus JCulP and CJL. Find official sources, browse a school’s courses, or contribute an unlisted course.">All 13 Waseda undergraduate schools, plus JCulP and CJL. Find official sources, browse a school’s courses, or contribute an unlisted course.</p>
+<h2 data-en="Official sources by programme" data-ja="学部・センター別の公式情報リンク" data-zh="按学部／项目查看官方资料">Official sources by programme</h2>
+<p class="small" data-en="All 13 Waseda undergraduate schools, plus GEC, JCulP and CJL. Find official sources, browse a school’s courses, or contribute an unlisted course." data-ja="早稲田大学の全13学部に加え、GEC・JCulP・CJLを掲載しています。公式情報へのアクセス、科目の閲覧、未掲載科目の体験投稿が可能です。" data-zh="涵盖早稻田全部 13 个本科学部，另含 GEC、JCulP 与 CJL。可查看官方资料、浏览本学部课程，或添加尚未收录的课程体验。">All 13 Waseda undergraduate schools, plus GEC, JCulP and CJL. Find official sources, browse a school’s courses, or contribute an unlisted course.</p>
 <div class="guide-grid" id="school-directory"></div>
-<h3 data-zh="SILS 与 CJL 专项资料" data-en="SILS and CJL resources">SILS and CJL resources</h3>
+<h3 data-en="SILS and CJL resources" data-ja="SILS・CJL・全学共通リンク" data-zh="SILS 与 CJL 专项资料">SILS and CJL resources</h3>
 <div class="guide-grid">
-<article><span class="pill">SILS</span>
-<h3  data-zh="SILS 学位项目" data-en="SILS degree programmes">SILS degree programmes</h3>
-<p  data-zh="先核对适用的 Study Plan 与入学年份，再查看注册说明和个人 Guidebook。" data-en="Start with the Study Plan and entry year that apply to you, then check registration instructions and your guidebook.">Start with the Study Plan and entry year that apply to you, then check registration instructions and your guidebook.</p>
+<article><span class="pill mono">SILS</span>
+<h3 data-en="SILS degree programmes" data-ja="国際教養学部（SILS）正規課程" data-zh="SILS 学位项目">SILS degree programmes</h3>
+<p data-en="Start with the Study Plan and entry year that apply to you, then check registration instructions and your guidebook." data-ja="自分の入学年度と Study Plan を確認した上で、科目登録案内と学生要項（Guidebook）を参照してください。" data-zh="先核对适用的 Study Plan 与入学年份，再查看注册说明和个人 Guidebook。">Start with the Study Plan and entry year that apply to you, then check registration instructions and your guidebook.</p>
 <ul class="guide-links">
-<li><a class="text-link" href="https://www.waseda.jp/fire/sils/en/students/registration/" target="_blank" rel="noreferrer" data-zh="课程注册 ↗" data-en="Course registration ↗">Course registration ↗</a></li>
-<li><a class="text-link" href="https://www.waseda.jp/fire/sils/en/about/curriculum/" target="_blank" rel="noreferrer" data-zh="Curriculum 课程体系 ↗" data-en="Curriculum ↗">Curriculum ↗</a></li>
-<li><a class="text-link" href="https://www.waseda.jp/fire/sils/en/students/studyguide/" target="_blank" rel="noreferrer" data-zh="学生 Guidebook ↗" data-en="Student guidebooks ↗">Student guidebooks ↗</a></li>
+<li><a class="text-link" href="https://www.waseda.jp/fire/sils/en/students/registration/" target="_blank" rel="noreferrer" data-en="Course registration ↗" data-ja="科目登録案内 ↗" data-zh="课程注册 ↗">Course registration ↗</a></li>
+<li><a class="text-link" href="https://www.waseda.jp/fire/sils/en/about/curriculum/" target="_blank" rel="noreferrer" data-en="Curriculum ↗" data-ja="カリキュラム ↗" data-zh="Curriculum 课程体系 ↗">Curriculum ↗</a></li>
+<li><a class="text-link" href="https://www.waseda.jp/fire/sils/en/students/studyguide/" target="_blank" rel="noreferrer" data-en="Student guidebooks ↗" data-ja="学生要項（Guidebooks）↗" data-zh="学生 Guidebook ↗">Student guidebooks ↗</a></li>
 </ul></article>
-<article><span class="pill">SILS · EXCHANGE</span>
-<h3  data-zh="SILS 交换／一年项目" data-en="SILS exchange / one-year programmes">SILS exchange / one-year programmes</h3>
-<p  data-zh="使用 One-Year Program 的专属入口，核对 SP3 等适用说明、开放课程与项目要求。" data-en="Use the One-Year Program page for applicable SP3 guidance, available courses, and programme requirements.">Use the One-Year Program page for applicable SP3 guidance, available courses, and programme requirements.</p>
+<article><span class="pill mono">SILS · EXCHANGE</span>
+<h3 data-en="SILS exchange / one-year programmes" data-ja="SILS 交換・1年制プログラム" data-zh="SILS 交换／一年项目">SILS exchange / one-year programmes</h3>
+<p data-en="Use the One-Year Program page for applicable SP3 guidance, available courses, and programme requirements." data-ja="One-Year Program 専用ページから、SP3 等の案内や履修可能科目・プログラム要件を確認してください。" data-zh="使用 One-Year Program 的专属入口，核对 SP3 等适用说明、开放课程与项目要求。">Use the One-Year Program page for applicable SP3 guidance, available courses, and programme requirements.</p>
 <ul class="guide-links">
-<li><a class="text-link" href="https://www.waseda.jp/fire/sils/en/oneyear/registration/" target="_blank" rel="noreferrer" data-zh="交换／一年项目课程与注册 ↗" data-en="One-Year Program courses and registration ↗">One-Year Program courses and registration ↗</a></li>
+<li><a class="text-link" href="https://www.waseda.jp/fire/sils/en/oneyear/registration/" target="_blank" rel="noreferrer" data-en="One-Year Program courses and registration ↗" data-ja="1年制プログラム科目・登録案内 ↗" data-zh="交换／一年项目课程与注册 ↗">One-Year Program courses and registration ↗</a></li>
 </ul></article>
-<article><span class="pill">CJL</span>
-<h3  data-zh="CJL 日语课程" data-en="CJL Japanese language courses">CJL Japanese language courses</h3>
-<p  data-zh="通过 CJL 官方注册入口查看日语课程说明；课程是否计入所属项目，仍需核对本学部要求。" data-en="Use CJL’s official registration page for Japanese language course guidance. Check with your own school how these courses count toward your programme.">Use CJL’s official registration page for Japanese language course guidance. Check with your own school how these courses count toward your programme.</p>
+<article><span class="pill mono">CJL</span>
+<h3 data-en="CJL Japanese language courses" data-ja="日本語教育研究センター（CJL）科目" data-zh="CJL 日语课程">CJL Japanese language courses</h3>
+<p data-en="Use CJL’s official registration page for Japanese language course guidance. Check with your own school how these courses count toward your programme." data-ja="CJL 公式ページで日本語科目の登録方法を確認してください。所属学部の卒業単位への算入可否は各学部の要項で確認が必要です。" data-zh="通过 CJL 官方注册入口查看日语课程说明；课程是否计入所属项目，仍需核对本学部要求。">Use CJL’s official registration page for Japanese language course guidance. Check with your own school how these courses count toward your programme.</p>
 <ul class="guide-links">
-<li><a class="text-link" href="https://www.waseda.jp/inst/cjl/en/students/registration/" target="_blank" rel="noreferrer" data-zh="CJL 课程注册 ↗" data-en="CJL course registration ↗">CJL course registration ↗</a></li>
+<li><a class="text-link" href="https://www.waseda.jp/inst/cjl/en/students/registration/" target="_blank" rel="noreferrer" data-en="CJL course registration ↗" data-ja="CJL 科目登録案内 ↗" data-zh="CJL 课程注册 ↗">CJL course registration ↗</a></li>
 </ul></article>
-<article><span class="pill">WASEDA</span>
-<h3  data-zh="全校通用入口" data-en="University-wide starting points">University-wide starting points</h3>
-<p  data-zh="通过 MyWaseda 进入校内服务，并使用官方 Syllabus 搜索核对当学期课程。" data-en="Access university services through MyWaseda and check current course information in the official syllabus search.">Access university services through MyWaseda and check current course information in the official syllabus search.</p>
+<article><span class="pill mono">WASEDA</span>
+<h3 data-en="University-wide starting points" data-ja="全学共通ポータル・シラバス" data-zh="全校通用入口">University-wide starting points</h3>
+<p data-en="Access university services through MyWaseda and check current course information in the official syllabus search." data-ja="MyWaseda から学内サービスへアクセスし、公式 Web シラバス検索で当学期の最新科目情報を確認できます。" data-zh="通过 MyWaseda 进入校内服务，并使用官方 Syllabus 搜索核对当学期课程。">Access university services through MyWaseda and check current course information in the official syllabus search.</p>
 <ul class="guide-links">
-<li><a class="text-link" href="https://my.waseda.jp/" target="_blank" rel="noreferrer" data-zh="MyWaseda ↗" data-en="MyWaseda ↗">MyWaseda ↗</a></li>
-<li><a class="text-link" href="https://www.wsl.waseda.jp/syllabus/JAA101.php?pLng=en" target="_blank" rel="noreferrer" data-zh="官方 Syllabus 搜索 ↗" data-en="Official syllabus search ↗">Official syllabus search ↗</a></li>
+<li><a class="text-link" href="https://my.waseda.jp/" target="_blank" rel="noreferrer" data-en="MyWaseda ↗" data-ja="MyWaseda ↗" data-zh="MyWaseda ↗">MyWaseda ↗</a></li>
+<li><a class="text-link" href="https://www.wsl.waseda.jp/syllabus/JAA101.php?pLng=en" target="_blank" rel="noreferrer" data-en="Official syllabus search ↗" data-ja="公式 Web シラバス検索 ↗" data-zh="官方 Syllabus 搜索 ↗">Official syllabus search ↗</a></li>
 </ul></article>
 </div><aside class="guide-note">
-<p  data-zh="来源：学部名单及学部官网来自早稻田大学官方学部一览，核对于 2026 年 10 月 24 日。SILS／CJL 专项链接上次核对于 10 月 17 日。" data-en="Sources: school names and homepages from Waseda’s official academic listings, checked October 24, 2026. SILS / CJL resource links last checked October 17.">Sources: school names and homepages from Waseda’s official academic listings, checked October 24, 2026. SILS / CJL resource links last checked October 17.</p>
-<p class="small" data-zh="本页提供查找路径与通用检查项；具体日期、注册资格及毕业学分要求以适用于你的官方说明为准。" data-en="This page offers a starting point and general checks. Use the official instructions that apply to you for dates, eligibility, and graduation requirements.">This page offers a starting point and general checks. Use the official instructions that apply to you for dates, eligibility, and graduation requirements.</p>
-<a class="text-link" href="https://www.waseda.jp/top/academics" target="_blank" rel="noreferrer" data-zh="早稻田大学官方学部一览 ↗" data-en="Waseda official academic listings ↗">Waseda official academic listings ↗</a></aside></section>
-<a class="button" href="./#/browse" data-zh="返回课程浏览" data-en="Back to courses">Back to courses</a>
-</main><footer><span>RateMyCourse · Course Experiences</span>
-<span  data-zh="免费浏览 · 学生体验与官方资料结合" data-en="Free to browse · Student experiences alongside official sources">Free to browse · Student experiences alongside official sources</span>
+<p data-en="Sources: school names and homepages from Waseda’s official academic listings, checked October 24, 2026. SILS / CJL resource links last checked October 17." data-ja="出典：学部名称および公式サイトURLは早稲田大学公式「学部・大学院」一覧（2026年10月24日確認）に基づきます。SILS／CJL 関連リンクは10月17日最終確認。" data-zh="来源：学部名单及学部官网来自早稻田大学官方学部一览，核对于 2026 年 10 月 24 日。SILS／CJL 专项链接上次核对于 10 月 17 日。">Sources: school names and homepages from Waseda’s official academic listings, checked October 24, 2026. SILS / CJL resource links last checked October 17.</p>
+<p class="small" data-en="This page offers a starting point and general checks. Use the official instructions that apply to you for dates, eligibility, and graduation requirements." data-ja="本ページは公式情報への案内と基本チェック項目をまとめたものです。正確な日程・履修資格・卒業要件は必ず所属学部の最新公式資料で確認してください。" data-zh="本页提供查找路径与通用检查项；具体日期、注册资格及毕业学分要求以适用于你的官方说明为准。">This page offers a starting point and general checks. Use the official instructions that apply to you for dates, eligibility, and graduation requirements.</p>
+<a class="text-link" href="https://www.waseda.jp/top/academics" target="_blank" rel="noreferrer" data-en="Waseda official academic listings ↗" data-ja="早稲田大学 公式学部一覧 ↗" data-zh="早稻田大学官方学部一览 ↗">Waseda official academic listings ↗</a></aside></section>
+<a class="button pill-cta" href="./#/browse" data-en="Browse courses" data-ja="授業一覧へ戻る" data-zh="返回课程浏览">Browse courses</a>
+</main><footer><span>RateMyCourse · Waseda University</span>
+<span data-en="Free to browse · Student experiences alongside official sources" data-ja="無料公開 · 公式情報と学生のリアルな履修体験" data-zh="免费浏览 · 学生体验与官方资料结合">Free to browse · Student experiences alongside official sources</span>
 </footer></body></html>

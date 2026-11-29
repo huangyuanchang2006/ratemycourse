@@ -147,6 +147,52 @@ export const photos = (() => {
       wallYes: "Will appear on the homepage after saving",
       wallNo: "This card will not appear on the homepage",
     },
+    ja: {
+      title: "写真とトリミング *",
+      hint: "写真は必須です（本人の写真・イラスト・風景いずれも可）。横長カードと丸アイコンの切り抜きをそれぞれ調整できます。",
+      choose: "写真を選択・変更",
+      limit: "JPG・PNG・WebP（最大 5 MB）。保存時にアップロードされます。",
+      wall: "トップページ用カード",
+      avatar: "丸アイコン",
+      zoom: "拡大",
+      x: "左右の位置",
+      y: "上下の位置",
+      reset: "位置をリセット",
+      cancel: "調整を取り消す",
+      confirm: "切り抜きを確定",
+      remove: "写真を削除",
+      restore: "写真を元に戻す",
+      pending: "プロフィールを保存すると写真が削除されます。",
+      restored: "写真をプレビューに復元しました。",
+      cancelled: "前回確定した切り抜きに戻しました。",
+      confirmed: "プレビューに反映しました（まだ保存されていません）。",
+      selected: "写真を選択しました。2種類の切り抜きを調整して保存してください。",
+      error:
+        "写真を読み込めませんでした。5 MB 以下・4000万画素以下の JPG・PNG・WebP を選択してください。",
+      loading: "写真を読み込み中…",
+      unavailable:
+        "写真を読み込めませんでした。ページを開き直すか別の写真を選択してください。",
+      preview: "カード・アイコンのプレビュー",
+      follow: "入力内容と切り抜きがリアルタイムで反映されます",
+      author: "レビュー投稿者",
+      unnamed: "ニックネーム未入力",
+      noBio: "自己紹介未入力",
+      independent: "横長カードとは独立して調整できます。",
+      open: "公開表示をプレビュー",
+      check: "公開表示の確認",
+      draft: "まだ保存されていません。切り抜きと公開範囲を確認して編集に戻ってください。",
+      back: "編集に戻る",
+      private: "プロフィール：本人と管理者のみ閲覧可",
+      public: "プロフィール：公開",
+      onWall: "トップページ掲載：表示",
+      offWall: "トップページ掲載：非表示",
+      separate: "各レビューでの署名・背景公開：レビューごとに個別設定",
+      photoRemoved: "写真：削除予定",
+      noPhoto: "写真：未設定",
+      photoReady: "写真：現在の2種類の切り抜きを使用",
+      wallYes: "保存後トップページに表示されます",
+      wallNo: "現在トップページには表示されません",
+    },
   };
   function markup(language, { required = true } = {}) {
     const w = words[language] || words.en;
@@ -154,12 +200,16 @@ export const photos = (() => {
       ? w.title
       : language === "zh"
         ? "照片与构图（投稿与上墙需上传）"
-        : "Photo and framing (required to contribute / join wall)";
+        : language === "ja"
+          ? "写真とトリミング（レビュー投稿・ウォール掲載時に必須）"
+          : "Photo and framing (required to contribute / join wall)";
     const hint = required
       ? w.hint
       : language === "zh"
         ? "可以使用真人照、插画或风景图；只用于阅读评价时可先跳过。同一张图片分别调整横版名片和圆形头像。"
-        : "Portraits, illustrations, and landscapes are all welcome; optional while only reading reviews. Adjust the landscape card and round avatar separately.";
+        : language === "ja"
+          ? "本人の写真・イラスト・風景いずれも使用できます。レビュー閲覧のみの場合はスキップ可能です。"
+          : "Portraits, illustrations, and landscapes are all welcome; optional while only reading reviews. Adjust the landscape card and round avatar separately.";
     return `<section class="photo-editor"><h2>${heading}</h2><p class="hint">${hint}</p><label for="profile-photo">${w.choose}</label><input id="profile-photo" type="file" accept="image/jpeg,image/png,image/webp"><p class="hint">${w.limit}</p><p id="photo-error" class="error" role="alert" hidden></p><div class="crop-tabs" role="tablist" aria-label="${heading}">${["wall", "avatar"].map((kind, i) => `<button type="button" id="crop-${kind}-tab" role="tab" aria-selected="${!i}" aria-controls="crop-panel" data-photo-mode="${kind}">${w[kind]}</button>`).join("")}</div><div id="crop-panel" role="tabpanel" aria-labelledby="crop-wall-tab"><div class="crop-frame" id="crop-frame" data-shape="wall"><img alt="${heading}" draggable="false"><span class="empty-photo">?</span></div></div><fieldset class="crop-controls">${[
       ["zoom", 1, 3, 0.01],
       ["x", 0, 100, 1],
@@ -202,7 +252,9 @@ export const photos = (() => {
       notice.textContent =
         language === "zh"
           ? "首页沿用已确认的 Cindy 历史名片。这里可调整个人名片与新体验的圆形头像。"
-          : "The homepage retains Cindy’s approved historical card. You can adjust the round avatar for your profile and new experiences here.";
+          : language === "ja"
+            ? "トップページでは承認済みの Cindy カードが維持されます。ここでは丸アイコンを調整できます。"
+            : "The homepage retains Cindy’s approved historical card. You can adjust the round avatar for your profile and new experiences here.";
       frame.parentElement.before(notice);
       $("[data-photo-mode=wall]").hidden = true;
     }
@@ -280,7 +332,9 @@ export const photos = (() => {
             (el.textContent = isCreator
               ? language === "zh"
                 ? "网站作者"
-                : "Website creator"
+                : language === "ja"
+                  ? "サイト制作者"
+                  : "Website creator"
               : w.author),
         );
       if (pinnedWall) {

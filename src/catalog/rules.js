@@ -166,38 +166,81 @@ const providerSearchText = (value) => {
 const groups = ["none", "some", "heavy", "mixed"];
 const contentLanguages = ["zh", "en", "ja", "mixed", "other"];
 const terms = [
-  { value: "Spring 2026", zh: "2026 年春季", en: "Spring 2026" },
-  { value: "Fall 2026", zh: "2026 年秋季", en: "Fall 2026" },
-  { value: "Fall 2025", zh: "2025 年秋季", en: "Fall 2025" },
+  {
+    value: "Spring 2026",
+    zh: "2026 年春季",
+    ja: "2026年春学期",
+    en: "Spring 2026",
+  },
+  {
+    value: "Fall 2026",
+    zh: "2026 年秋季",
+    ja: "2026年秋学期",
+    en: "Fall 2026",
+  },
+  {
+    value: "Fall 2025",
+    zh: "2025 年秋季",
+    ja: "2025年秋学期",
+    en: "Fall 2025",
+  },
 ];
 const text = (value) => String(value ?? "").trim();
-const optional = (value) => text(value) || null;
-const enabled = (value) => value === true || value === "on";
-const reject = (code) => {
-  throw Object.assign(new Error(code), { code });
-};
 const normalizeTerm = (value) => {
   if (["unknown", "Unknown"].includes(value)) return "Unknown";
   const match = /^(\d{4})-(spring|fall)$/i.exec(value || "");
-  return match
-    ? `${match[2].toLowerCase() === "spring" ? "Spring" : "Fall"} ${match[1]}`
-    : terms.find((term) => [term.value, term.zh, term.en].includes(value))
-        ?.value ||
-        value ||
-        "";
+  if (match) {
+    return `${match[2].toLowerCase() === "spring" ? "Spring" : "Fall"} ${match[1]}`;
+  }
+  const jpMatch = /^(\d{4})\s*年\s*(春学期|秋学期)$/.exec(value || "");
+  if (jpMatch) {
+    return `${jpMatch[2] === "春学期" ? "Spring" : "Fall"} ${jpMatch[1]}`;
+  }
+  const cnMatch = /^(\d{4})\s*年\s*(春季|秋季)$/.exec(value || "");
+  if (cnMatch) {
+    return `${cnMatch[2] === "春季" ? "Spring" : "Fall"} ${cnMatch[1]}`;
+  }
+  return (
+    terms.find((term) => [term.value, term.zh, term.ja, term.en].includes(value))
+      ?.value ||
+    value ||
+    ""
+  );
 };
 const termLabel = (value, language) => {
   const normalized = normalizeTerm(value);
-  if (normalized === "Unknown")
-    return language === "zh" ? "修读学期不详" : "Term taken not known";
+  if (normalized === "Unknown") {
+    return language === "zh"
+      ? "修读学期不详"
+      : language === "ja"
+        ? "履修学期不明"
+        : "Term taken not known";
+  }
   const match = /^(Spring|Fall) (\d{4})$/.exec(normalized);
-  return match
-    ? language === "zh"
-      ? `${match[2]} 年${match[1] === "Spring" ? "春季" : "秋季"}`
-      : normalized
-    : value || "";
+  if (match) {
+    if (language === "zh") {
+      return `${match[2]} 年${match[1] === "Spring" ? "春季" : "秋季"}`;
+    }
+    if (language === "ja") {
+      return `${match[2]}年${match[1] === "Spring" ? "春学期" : "秋学期"}`;
+    }
+    return normalized;
+  }
+  return value || "";
 };
-function filterCatalog(courses, reviews, filters) {
+
+function matchesWorkload(rawWorkload, filterValue) {
+  if (!filterValue) return true;
+  if (rawWorkload === null || rawWorkload === undefined || rawWorkload === "")
+    return false;
+  const num = Number(rawWorkload);
+  if (!Number.isFinite(num) || num < 1 || num > 5) return false;
+  if (filterValue === "light") return num <= 2;
+  if (filterValue === "heavy") return num >= 4;
+  return num === Number(filterValue);
+}
+
+function filterCatalog(courses, reviews, filters = {}) {
   const searchableText = (value) =>
     text(value).normalize("NFKC").toLocaleLowerCase().replace(/\s+/gu, "");
   const includes = (value, needle) =>
@@ -205,9 +248,12 @@ function filterCatalog(courses, reviews, filters) {
   const authorIds = Array.isArray(filters.authorReviewIds)
     ? new Set(filters.authorReviewIds)
     : null;
+  const teacherQuery = text(filters.teacher);
   const hasReviewFilters = Boolean(
     filters.workload ||
       filters.group ||
+      filters.takeAgain ||
+      teacherQuery ||
       text(filters.fit) ||
       text(filters.avoid) ||
       filters.author ||
@@ -236,15 +282,10 @@ function filterCatalog(courses, reviews, filters) {
         (authorIds
           ? authorIds.has(review.id)
           : !filters.author || review.public_display_name === filters.author) &&
-        (!filters.workload ||
-          (filters.workload === "light"
-            ? review.workload !== null &&
-              review.workload !== undefined &&
-              review.workload <= 2
-            : filters.workload === "heavy"
-              ? review.workload >= 4
-              : Number(review.workload) === Number(filters.workload))) &&
+        matchesWorkload(review.workload, filters.workload) &&
         (!filters.group || review.group_work === filters.group) &&
+        (!filters.takeAgain || review.take_again === filters.takeAgain) &&
+        (!teacherQuery || includes(review.teacher, teacherQuery)) &&
         includes(review.fit, filters.fit) &&
         includes(review.avoid, filters.avoid),
     );

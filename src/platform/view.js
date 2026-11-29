@@ -28,7 +28,7 @@ export function toast(message) {
   toast.timer = setTimeout(() => (node.hidden = true), 3600);
 }
 export function gated(view, title, description) {
-  view.main.innerHTML = `<section class="gated"><b class="brand-mark login-mark">r.</b><p class="eyebrow">GOOGLE SIGN-IN</p><h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p><button class="button" type="button" data-open-login>${escapeHtml(view.t("signIn"))}</button></section>`;
+  view.main.innerHTML = `<section class="gated"><span class="login-brand-badge" lang="en">RateMyCourse</span><p class="eyebrow mono">GOOGLE SIGN-IN</p><h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p><button class="button pill-cta" type="button" data-open-login>${escapeHtml(view.t("signIn"))}</button></section>`;
 }
 // Restore disabled controls even after failure; UI never implies a successful write.
 export async function saveForm(
@@ -43,7 +43,12 @@ export async function saveForm(
     previewLabel = previewButton?.textContent;
   const values = new FormData(form),
     controls = [...form.elements].map((control) => [control, control.disabled]);
-  submit.textContent = view.language === "zh" ? "正在保存…" : "Saving…";
+  submit.textContent =
+    view.language === "zh"
+      ? "正在保存…"
+      : view.language === "ja"
+        ? "保存中…"
+        : "Saving…";
   if (previewButton) {
     previewButton.disabled = true;
     previewButton.textContent = submit.textContent;
@@ -58,7 +63,9 @@ export async function saveForm(
       error.code === "40001"
         ? view.language === "zh"
           ? "这条投稿已更新，请刷新后再编辑。"
-          : "This contribution has changed. Reload before editing."
+          : view.language === "ja"
+            ? "この投稿は更新されています。ページを再読み込みしてから編集してください。"
+            : "This contribution has changed. Reload before editing."
         : view.t(error.code) || error.message || view.t("notReady");
     if (errorNode) {
       errorNode.textContent = message;

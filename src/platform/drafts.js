@@ -42,7 +42,9 @@ export function createDrafts({
     status.textContent =
       view.language === "zh"
         ? "有未保存的修改 · 此标签页内保留，刷新前请保存。"
-        : "Unsaved changes · Kept in this tab. Save before reloading.";
+        : view.language === "ja"
+          ? "未保存の変更があります · このタブ内に保持されています。再読み込み前に保存してください。"
+          : "Unsaved changes · Kept in this tab. Save before reloading.";
     const form = $(selector);
     if (
       persistent &&
@@ -53,7 +55,9 @@ export function createDrafts({
       status.textContent =
         view.language === "zh"
           ? "草稿已保存 · 此标签页刷新后可恢复。"
-          : "Draft saved · Reloading this tab restores it.";
+          : view.language === "ja"
+            ? "下書きを保存しました · このタブを再読み込みしても復元されます。"
+            : "Draft saved · Reloading this tab restores it.";
     }
   }
   function capture() {
@@ -122,7 +126,9 @@ export function createDrafts({
         status.textContent =
           view.language === "zh"
             ? "草稿未保存，输入仍保留，请重试。"
-            : "Draft not saved. Your input is retained; try again.";
+            : view.language === "ja"
+              ? "下書きを保存できませんでした。入力内容は保持されています。"
+              : "Draft not saved. Your input is retained; try again.";
       }
     },
     clear() {

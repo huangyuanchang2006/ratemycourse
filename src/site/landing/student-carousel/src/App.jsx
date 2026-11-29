@@ -57,6 +57,26 @@ const copy = {
     explore: "阅读 TA 的修课经历",
     flip: "翻回照片",
   },
+  ja: {
+    heading1: "視点の向こうにいる",
+    heading2: "学生たちと出会う。",
+    intro: "写真を選んで、実際の履修体験を読む。",
+    carousel: "学生の写真カルーセル。矢印キーで移動し、Enterでプロフィールを表示",
+    controls: "コミュニティ操作",
+    previous: "前の学生",
+    next: "次の学生",
+    drag: "ドラッグして閲覧。",
+    hover: " ホバーで一時停止。",
+    return: "カードを選択して写真に戻る。",
+    opening: (name) => `${name} のプロフィールを開いています…`,
+    profileAria: (name) => `${name} のプロフィール`,
+    openedAnnouncement: (name) =>
+      `${name} のプロフィール。カードを選択するか Escape キーで戻ります。`,
+    closedAnnouncement: (name) => `${name} の写真に戻りました。`,
+    courseExperiences: "履修体験",
+    explore: "履修体験を読む",
+    flip: "写真に戻る",
+  },
 };
 
 function Arrow({ direction = "out" }) {
@@ -78,8 +98,14 @@ function Profile({ person, ready, onClose, onSelectPerson, ui, lang }) {
 
   useEffect(() => () => window.clearTimeout(returnTimer.current), [ready]);
 
-  const aboutText = lang === "zh" ? person.focusZh || person.focus : person.focus;
-  const aboutLang = person.focusLang || (lang === "zh" ? "zh-CN" : "en");
+  const aboutText =
+    lang === "zh"
+      ? person.focusZh || person.focus
+      : lang === "ja"
+        ? person.focusJa || person.focus
+        : person.focus;
+  const aboutLang =
+    person.focusLang || (lang === "zh" ? "zh-CN" : lang === "ja" ? "ja" : "en");
   const href = `./#/browse?author=${encodeURIComponent(person.profileId)}`;
 
   return (
@@ -350,8 +376,10 @@ export function mountStudentCarousel(
   const visible = allPeople.filter((person) => allowed.has(person.profileId));
   if (!visible.length) return { setLang() {}, unmount() {} };
 
-  const normalizeLang = (value) =>
-    String(value).toLowerCase().startsWith("zh") ? "zh" : "en";
+  const normalizeLang = (value) => {
+    const s = String(value).toLowerCase();
+    return s.startsWith("zh") ? "zh" : s.startsWith("ja") ? "ja" : "en";
+  };
   const shadow = host.shadowRoot ?? host.attachShadow({ mode: "open" });
   const style = document.createElement("style");
   const root = document.createElement("div");

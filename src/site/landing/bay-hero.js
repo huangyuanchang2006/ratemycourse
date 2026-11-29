@@ -100,8 +100,8 @@ function getMotionEngine() {
 }
 
 export function renderBayHero(t) {
-  return `<section class="bay-hero scroll-container" aria-label="${t("Tokyo bay course journey", "东京湾选课旅程")}">
-    <div class="bay-stage sticky-container" tabindex="-1" aria-label="${t("Course discovery story", "课程发现故事")}">
+  return `<section class="bay-hero scroll-container" aria-label="${t("Tokyo bay course journey", "东京湾选课旅程", "東京湾・科目発見の旅")}">
+    <div class="bay-stage sticky-container" tabindex="-1" aria-label="${t("Course discovery story", "课程发现故事", "科目との出会いのストーリー")}">
       <div class="bg-main" aria-hidden="true">
         <picture class="bay-backdrop">
           <source media="(max-width: 700px)" srcset="${bayAsset("bay-phone.webp")}" width="390" height="844">
@@ -129,8 +129,9 @@ export function renderBayHero(t) {
         <p class="bay-intro">${t(
           "Explore Waseda’s university-wide open courses through firsthand student reviews.",
           "从早稻田同学的修课经历出发，发现专业之外的全校开放课程。",
+          "早稲田生のリアルな履修体験から、学部を越えて全学オープン科目を見つけよう。",
         )}</p>
-        <a class="bay-cta" href="./#/browse" data-gate="./#/browse">${t("Explore courses", "探索课程")}</a>
+        <a class="bay-cta" href="./#/browse" data-gate="./#/browse">${t("Explore courses", "探索课程", "授業を探す")}</a>
       </div>
       <div class="overlay" aria-hidden="true"></div>
       <div class="intro-parent" inert aria-hidden="true">
@@ -138,6 +139,7 @@ export function renderBayHero(t) {
         <p class="bay-stage-description">${t(
           "Your Major is a Starting Point. RateMyCourse helps Waseda students discover courses beyond their major through peer reviews, and we’re building an AI adviser that uses those reviews and official credit requirements to help them plan what to take.",
           "你的专业是一个起点。RateMyCourse 帮助早稻田学生通过同学的课程评价，发现专业之外的课程。我们也在开发一位 AI 选课顾问，结合这些评价和官方学分要求，帮助学生规划选课。",
+          "専攻は出発点にすぎない。RateMyCourse は早稲田生同士の履修レビューを通じて専門外の授業との出会いを支えます。さらに、レビューと公式の単位要件をもとに履修計画を補助する AI アドバイザーも開発中です。",
         )}</p>
       </div>
       <div class="bay-route" aria-hidden="true"><span></span></div>
@@ -150,33 +152,41 @@ export function renderBayHero(t) {
 
 export function updateBayHeroCopy(hero, t) {
   if (!hero) return;
-  hero.setAttribute("aria-label", t("Tokyo bay course journey", "东京湾选课旅程"));
+  hero.setAttribute(
+    "aria-label",
+    t("Tokyo bay course journey", "东京湾选课旅程", "東京湾・科目発見の旅"),
+  );
   hero
     .querySelector(".bay-stage")
-    ?.setAttribute("aria-label", t("Course discovery story", "课程发现故事"));
+    ?.setAttribute(
+      "aria-label",
+      t("Course discovery story", "课程发现故事", "科目との出会いのストーリー"),
+    );
   const intro = hero.querySelector(".bay-intro");
   if (intro)
     intro.textContent = t(
       "Explore Waseda’s university-wide open courses through firsthand student reviews.",
       "从早稻田同学的修课经历出发，发现专业之外的全校开放课程。",
+      "早稲田生のリアルな履修体験から、学部を越えて全学オープン科目を見つけよう。",
     );
   const cta = hero.querySelector(".bay-cta");
-  if (cta) cta.textContent = t("Explore courses", "探索课程");
+  if (cta) cta.textContent = t("Explore courses", "探索课程", "授業を探す");
   const desc = hero.querySelector(".bay-stage-description");
   if (desc)
     desc.textContent = t(
       "Your Major is a Starting Point. RateMyCourse helps Waseda students discover courses beyond their major through peer reviews, and we’re building an AI adviser that uses those reviews and official credit requirements to help them plan what to take.",
       "你的专业是一个起点。RateMyCourse 帮助早稻田学生通过同学的课程评价，发现专业之外的课程。我们也在开发一位 AI 选课顾问，结合这些评价和官方学分要求，帮助学生规划选课。",
+      "専攻は出発点にすぎない。RateMyCourse は早稲田生同士の履修レビューを通じて専門外の授業との出会いを支えます。さらに、レビューと公式の単位要件をもとに履修計画を補助する AI アドバイザーも開発中です。",
     );
 }
 
 export function renderBayCredits(t) {
   return `<p class="bay-credit">
-    <span>${t("Tokyo city artwork adapted with AI assistance from", "东京城市图以 AI 辅助改编自")}
+    <span>${t("Tokyo city artwork adapted with AI assistance from", "东京城市图以 AI 辅助改编自", "東京の都市ビジュアルは AI 補助のもと次を翻案：")}
     <a href="https://www.flickr.com/photos/batardy_sebastien/4092898500/" target="_blank" rel="noreferrer">“Tokyo tower” by sebastien batardy</a>,
-    <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>${t("; recomposed, color graded, cropped and vertically inverted.", "；经重新构图、调色、裁切与上下倒置。")}</span>
-    <span>${t("Original bay foliage artwork by Joseph Berry at", "海湾枝叶原作为 Joseph Berry 创作于")}
-    <a href="https://the-goonies.webflow.io/" target="_blank" rel="noreferrer">The Goonies</a>${t("; blue-toned adaptation used with the project owner’s authorization.", "；蓝调改编经项目负责人授权使用。")}</span>
+    <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>${t("; recomposed, color graded, cropped and vertically inverted.", "；经重新构图、调色、裁切与上下倒置。", "（再構成・色調補正・トリミング・上下反転）。")}</span>
+    <span>${t("Original bay foliage artwork by Joseph Berry at", "海湾枝叶原作为 Joseph Berry 创作于", "前景の枝葉アートワーク原作：Joseph Berry（")}
+    <a href="https://the-goonies.webflow.io/" target="_blank" rel="noreferrer">The Goonies</a>${t("; blue-toned adaptation used with the project owner’s authorization.", "；蓝调改编经项目负责人授权使用。", "）— プロジェクト責任者の許諾を得て青調に翻案。")}</span>
   </p>`;
 }
 

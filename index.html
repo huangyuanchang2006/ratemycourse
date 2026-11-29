@@ -2,13 +2,42 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="description" content="Explore Waseda’s university-wide open courses through firsthand student reviews. A university journey. A community along the way.">
   <title>RateMyCourse · Chart your own course.</title>
-  <script type="module" src="src/site/index.js?v=20261126-bay-landing-1"></script>
+  <script>
+    (() => {
+      const h = location.hash || "", s = location.search || "";
+      const oauth = /[?&]code=/.test(s) || /(?:^|[?&#])access_token=/.test(s + h);
+      const mode = h.startsWith("#/") || oauth ? "workspace" : "landing";
+      const root = document.documentElement;
+      root.dataset.rmcMode = mode;
+      try {
+        const saved = localStorage.getItem("odyssey-community-language");
+        if (saved === "zh") root.lang = "zh-CN";
+        else if (saved === "ja") root.lang = "ja";
+        if (mode === "workspace" && (oauth || sessionStorage.getItem("rmc-bridge-day") === "1")) {
+          root.dataset.rmcBridge = "day";
+        }
+      } catch {}
+    })();
+  </script>
+  <style>
+    html, body { margin: 0; min-height: 100%; }
+    html[data-rmc-mode="landing"], html[data-rmc-mode="landing"] body { background: #082034; color: #f8f2e6; }
+    html[data-rmc-mode="workspace"], html[data-rmc-mode="workspace"] body { background: #f7f6f2; color: #0a1b2a; }
+    #site-boot { margin: 0; padding: 24px; font: 500 14px/1.5 system-ui, -apple-system, sans-serif; opacity: 0; }
+    html.is-bay-curtain #app { opacity: 0; }
+    html.is-bay-revealing #app { opacity: 1; transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+    @media (prefers-reduced-motion: reduce) {
+      html.is-bay-curtain #app { opacity: 1; }
+      html.is-bay-revealing #app { transition: none; }
+    }
+  </style>
+  <script type="module" src="src/site/index.js?v=20261129-b1b"></script>
 </head>
 <body>
   <p id="site-boot" role="status">Opening RateMyCourse…</p>
-  <noscript><p>Enable JavaScript to explore RateMyCourse. <a href="guide.html">Course-registration guide / 选课指南</a></p></noscript>
+  <noscript><p style="padding:24px">Enable JavaScript to explore RateMyCourse. <a href="guide.html">Course-registration guide / 履修ガイド / 选课指南</a></p></noscript>
 </body>
 </html>

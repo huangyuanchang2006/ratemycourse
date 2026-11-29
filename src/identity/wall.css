@@ -1,36 +1,76 @@
-/* Existing approved warm paper / burgundy direction. Scoped component styles. */
-.namecard-wall { --wall-ink:#292622; --wall-muted:#70675f; --wall-paper:#f6f3ec; --wall-line:#ded5c9; --wall-accent:#851932; color:var(--wall-ink); padding:64px 0 56px; }
-.namecard-wall * { box-sizing:border-box; }
-.namecard-wall__head { display:flex; justify-content:space-between; align-items:end; gap:24px; max-width:1280px; padding:0 32px; margin:0 auto 22px; }
-.namecard-wall h2 { margin:0 0 12px; font-size:clamp(28px,3vw,42px); line-height:1.15; letter-spacing:-.025em; }
-.namecard-wall__intro { margin:0; max-width:48em; color:var(--wall-muted); font-size:16px; line-height:1.6; }
-.namecard-wall__toggle { flex-shrink:0; padding:10px 16px; border:1px solid var(--wall-line); border-radius:28px; background:transparent; color:var(--wall-ink); font:inherit; min-height:44px; cursor:pointer; }
-.namecard-wall__viewport { overflow-x:auto; scrollbar-width:thin; scrollbar-color:var(--wall-line) transparent; padding:16px 32px 30px; scroll-padding-inline:32px; }
-.namecard-wall__track { display:flex; width:max-content; gap:24px; }
-.namecard { flex:0 0 344px; width:344px; border:1px solid var(--wall-line); border-radius:14px; background:#fffdf9; overflow:hidden; box-shadow:0 12px 24px -14px rgb(62 42 30 / .28),0 3px 8px rgb(62 42 30 / .045); transition:transform .2s ease,box-shadow .2s ease; }
-.namecard:hover { transform:translateY(-3px); box-shadow:0 18px 30px -15px rgb(62 42 30 / .32); }
-.namecard--author { border-top:3px solid var(--wall-accent); }
-.namecard__portrait { width:100%; aspect-ratio:1.65; display:grid; place-items:center; background:#e6ded2; overflow:hidden; }
-.namecard__portrait img { width:100%; height:100%; object-fit:cover; object-position:center 28%; }
-.namecard__initial { font:700 72px Georgia,serif; color:var(--wall-accent); }
-.namecard__initial[hidden],.namecard__portrait img[hidden] { display:none; }
-.namecard h3 a { color:inherit; text-decoration:none; }
-.namecard__profile { display:inline-block; margin-bottom:16px; }
-.namecard__focus { overflow-wrap:anywhere; }
-.namecard__body { padding:22px 24px 24px; }
-.namecard__role { font-size:13px; color:var(--wall-accent); margin:0 0 9px; }
-.namecard h3 { font-family:Georgia,'Songti SC',serif; font-size:30px; line-height:1.15; margin:0 0 7px; letter-spacing:-.02em; }
-.namecard__term { font-size:14px; color:var(--wall-muted); margin:0 0 15px; }
-.namecard__focus { font-size:16px; line-height:1.55; min-height:75px; margin:0 0 20px; }
-.namecard__contacts { display:flex; gap:8px 16px; flex-wrap:wrap; border-top:1px solid var(--wall-line); padding-top:10px; margin-bottom:12px; }
-.namecard__contacts a,.namecard__contacts button { display:inline-flex; align-items:center; min-height:44px; color:var(--wall-muted); background:transparent; border:0; padding:0; font:inherit; font-size:14px; text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
-.namecard__action { display:flex; align-items:center; justify-content:space-between; width:100%; background:none; border:0; border-top:1px solid var(--wall-line); color:var(--wall-accent); padding:16px 0 0; min-height:48px; text-decoration:none; font:inherit; font-weight:600; cursor:pointer; }
-.namecard-wall button:active,.namecard__action:active { transform:translateY(1px); }
-.namecard-wall :focus-visible { outline:3px solid #237099; outline-offset:4px; }
-.namecard-wall__status { min-height:24px; max-width:1280px; padding:0 32px; margin:0 auto; font-size:14px; color:var(--wall-muted); }
-@media (max-width:640px) { .namecard-wall { padding:38px 0 26px; } .namecard-wall__head { padding-inline:20px; align-items:start; } .namecard-wall__toggle { display:none; } .namecard-wall__viewport { padding-inline:20px; scroll-padding-inline:20px; scroll-snap-type:x mandatory; } .namecard { width:min(82vw,344px); flex-basis:min(82vw,344px); scroll-snap-align:start; } .namecard__focus { min-height:75px; } .namecard-wall__status { padding-inline:20px; } }
-@media (prefers-reduced-motion:reduce) { .namecard,.namecard-wall button { transition:none; } .namecard:hover { transform:none; } }
+/* Day Chartroom (B1-B) contributor wall — scoped component styles aligned to workspace tokens. */
+.namecard-wall {
+  --wall-ink: var(--ink-primary, #0a1b2a);
+  --wall-muted: var(--ink-secondary, #3a4956);
+  --wall-paper: var(--bg-canvas, #f7f6f2);
+  --wall-surface: var(--bg-surface, #ffffff);
+  --wall-subtle: var(--bg-surface-subtle, #edeae0);
+  --wall-line: var(--border-hairline, #d8d2c5);
+  --wall-line-hover: var(--border-hover, #b8b0a0);
+  --wall-accent: var(--accent-primary, #0d2539);
+  --wall-beacon: var(--accent-beacon, #cc3b18);
+  --wall-beacon-ink: var(--accent-beacon-ink, #b42f10);
+  color: var(--wall-ink);
+  background: var(--wall-paper);
+  border-top: 1px solid var(--wall-line);
+  padding: 56px 0 52px;
+}
+.namecard-wall[hidden] { display: none; }
+.namecard-wall * { box-sizing: border-box; }
+.namecard-wall__head { display: flex; justify-content: space-between; align-items: end; gap: 24px; max-width: 1220px; padding: 0 28px; margin: 0 auto 22px; }
+.namecard-wall h2 { margin: 0 0 10px; font-family: "Space Grotesk", "Hanken Grotesk", sans-serif; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; letter-spacing: -0.02em; color: var(--wall-ink); }
+.namecard-wall__intro { margin: 0; max-width: 48em; color: var(--wall-muted); font-size: 15px; line-height: 1.6; }
+.namecard-wall__toggle { flex-shrink: 0; padding: 10px 18px; border: 1px solid var(--wall-line); border-radius: 999px; background: var(--wall-surface); color: var(--wall-ink); font: inherit; font-size: 13px; font-weight: 600; min-height: 44px; cursor: pointer; transition: border-color 180ms ease, background-color 180ms ease; }
+.namecard-wall__toggle:hover { border-color: var(--wall-line-hover); background: var(--wall-subtle); }
+.namecard-wall__viewport { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--wall-line-hover) transparent; padding: 14px max(28px, calc((100% - 1164px) / 2)) 28px; scroll-padding-inline: 28px; }
+.namecard-wall__track { display: flex; width: max-content; gap: 20px; }
+.namecard { flex: 0 0 340px; width: 340px; border: 1px solid var(--wall-line); border-radius: 14px; background: var(--wall-surface); overflow: hidden; box-shadow: 0 10px 24px -18px rgb(12 28 41 / 0.16), 0 2px 6px rgb(12 28 41 / 0.04); transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 200ms ease; }
+.namecard:hover { transform: translateY(-2px); border-color: var(--wall-line-hover); box-shadow: 0 16px 30px -18px rgb(12 28 41 / 0.22); }
+.namecard--author { border-top: 3px solid var(--wall-beacon); }
+.namecard__portrait { width: 100%; aspect-ratio: 1.65; display: grid; place-items: center; background: var(--wall-subtle); overflow: hidden; }
+.namecard__portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 28%; opacity: 1; }
+.namecard--no-photo .namecard__portrait,
+.namecard__portrait[hidden],
+.namecard__portrait img[hidden] { display: none; }
+.namecard__header { display: block; }
+.namecard__heading { min-width: 0; }
+.namecard__monogram { display: none; }
+.namecard--no-photo .namecard__header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.namecard--no-photo .namecard__monogram { display: inline-grid; place-items: center; width: 40px; height: 40px; flex: 0 0 40px; border-radius: 50%; background: var(--wall-subtle); color: var(--wall-ink); font-family: "Space Grotesk", "Hanken Grotesk", sans-serif; font-size: 15px; font-weight: 600; line-height: 1; }
+.namecard--no-photo .namecard__role { margin-bottom: 3px; }
+.namecard--no-photo h3 { font-size: 20px; margin-bottom: 2px; }
+.namecard--no-photo .namecard__term { margin-bottom: 0; }
+.namecard h3 a { color: inherit; text-decoration: none; }
+.namecard h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.namecard__profile { display: inline-block; margin-bottom: 14px; }
+.namecard__focus { overflow-wrap: anywhere; }
+.namecard__body { padding: 20px 22px 22px; }
+.namecard__role { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--wall-muted); margin: 0 0 8px; }
+.namecard h3 { font-family: "Space Grotesk", "Hanken Grotesk", sans-serif; font-size: 24px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.02em; color: var(--wall-ink); }
+.namecard__term { font-size: 13px; color: var(--wall-muted); margin: 0 0 14px; }
+.namecard__focus { font-size: 15px; line-height: 1.55; min-height: 70px; margin: 0 0 18px; color: var(--wall-ink); }
+.namecard__contacts { display: flex; gap: 8px 16px; flex-wrap: wrap; border-top: 1px solid var(--wall-line); padding-top: 10px; margin-bottom: 12px; }
+.namecard__contacts a, .namecard__contacts button { display: inline-flex; align-items: center; min-height: 44px; color: var(--wall-muted); background: transparent; border: 0; padding: 0; font: inherit; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.namecard__contacts a:hover, .namecard__contacts button:hover { color: var(--wall-ink); }
+.namecard__action { display: flex; align-items: center; justify-content: space-between; width: 100%; background: none; border: 0; border-top: 1px solid var(--wall-line); color: var(--wall-accent); padding: 14px 0 0; min-height: 46px; text-decoration: none; font: inherit; font-size: 14px; font-weight: 650; cursor: pointer; transition: color 140ms ease; }
+.namecard__action:hover { color: var(--wall-beacon-ink); }
+.namecard-wall button:active, .namecard__action:active { transform: translateY(1px); }
+.namecard-wall :focus-visible { outline: 3px solid var(--focus-ring, #cc3b18); outline-offset: 3px; }
+.namecard-wall__status { min-height: 22px; max-width: 1220px; padding: 0 28px; margin: 0 auto; font-size: 13px; color: var(--wall-muted); }
+@media (max-width: 640px) {
+  .namecard-wall { padding: 38px 0 28px; }
+  .namecard-wall__head { padding-inline: 16px; align-items: start; }
+  .namecard-wall__toggle { display: none; }
+  .namecard-wall__viewport { padding-inline: 16px; scroll-padding-inline: 16px; scroll-snap-type: x mandatory; }
+  .namecard { width: min(84vw, 340px); flex-basis: min(84vw, 340px); scroll-snap-align: start; }
+  .namecard__focus { min-height: 68px; }
+  .namecard-wall__status { padding-inline: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .namecard, .namecard-wall button, .namecard-wall__toggle { transition: none; }
+  .namecard:hover { transform: none; }
+}
 
 /* Only opted-in saved framing uses a definite image box; historical portraits keep their approved layout. */
-.namecard__portrait--framed{position:relative}
-.namecard__portrait--framed img{position:absolute;inset:0;width:100%;height:100%}
+.namecard__portrait--framed { position: relative; }
+.namecard__portrait--framed img { position: absolute; inset: 0; width: 100%; height: 100%; }

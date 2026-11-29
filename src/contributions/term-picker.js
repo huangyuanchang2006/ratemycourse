@@ -4,7 +4,8 @@ export const createTermPicker = ({ root, getLanguage, onChange }) => {
     options = { signal: lifecycle.signal };
   let midnightTimer;
   const zh = () => getLanguage() === "zh",
-    say = (a, b) => (zh() ? a : b);
+    ja = () => getLanguage() === "ja",
+    say = (cn, en, jp = en) => (zh() ? cn : ja() ? jp : en);
   const starts = {
     2026: {
       spring: "2026-04-01T00:00:00+09:00",
@@ -48,20 +49,31 @@ export const createTermPicker = ({ root, getLanguage, onChange }) => {
     return clock().getTime() >= Date.parse(stamp) ? "available" : "future";
   };
   const seasonLabel = (season) =>
-    season === "spring" ? say("春季", "Spring") : say("秋季", "Fall");
+    season === "spring"
+      ? say("春季", "Spring", "春学期")
+      : say("秋季", "Fall", "秋学期");
   const label = (value) => {
-    if (value === "unknown") return say("修读学期不详", "Term taken not known");
+    if (value === "unknown")
+      return say("修读学期不详", "Term taken not known", "履修時期不明");
     const p = parse(value);
     return p
       ? zh()
         ? `${p.year} 年${seasonLabel(p.season)}`
-        : `${seasonLabel(p.season)} ${p.year}`
+        : ja()
+          ? `${p.year}年${seasonLabel(p.season)}`
+          : `${seasonLabel(p.season)} ${p.year}`
       : value;
   };
   const reasons = {
-    old: () => say("超出新投稿时间范围", "Outside the contribution window"),
-    future: () => say("尚未开始", "Not started"),
-    calendar: () => say("校历待更新", "Calendar update needed"),
+    old: () =>
+      say(
+        "超出新投稿时间范围",
+        "Outside the contribution window",
+        "新規投稿の対象期間外",
+      ),
+    future: () => say("尚未开始", "Not started", "未開講"),
+    calendar: () =>
+      say("校历待更新", "Calendar update needed", "学年暦の更新待ち"),
   };
   root.innerHTML = `<span id="term-label"></span><input type="hidden" name="term" id="term"><button type="button" class="term-trigger" aria-labelledby="term-label term-value" aria-haspopup="dialog" aria-expanded="false" aria-controls="term-panel"><span id="term-value"></span><svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><path d="m5 7 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div id="term-panel" class="term-panel" role="dialog" aria-labelledby="term-panel-title" hidden></div><div class="term-secondary"><button type="button" class="term-unknown"></button><button type="button" class="term-clear" hidden></button></div><p class="muted term-help" id="term-help"></p><p class="term-notice" role="status" hidden></p>`;
   const input = root.querySelector("input"),
@@ -88,23 +100,27 @@ export const createTermPicker = ({ root, getLanguage, onChange }) => {
     root.querySelector("#term-label").textContent = say(
       "修读学期",
       "Term taken",
+      "履修時期",
     );
     root.querySelector("#term-value").textContent =
-      label(selected) || say("选择年份与学期", "Choose year and semester");
+      label(selected) ||
+      say("选择年份与学期", "Choose year and semester", "年度と学期を選択");
     trigger.classList.toggle("has-value", !!selected);
     trigger.setAttribute("aria-expanded", String(open));
     root.querySelector(".term-unknown").textContent = say(
       "记不清学期",
       "I don’t remember the term",
+      "履修時期を覚えていない",
     );
     root
       .querySelector(".term-unknown")
       .setAttribute("aria-pressed", String(selected === "unknown"));
-    root.querySelector(".term-clear").textContent = say("清除", "Clear");
+    root.querySelector(".term-clear").textContent = say("清除", "Clear", "クリア");
     root.querySelector(".term-clear").hidden = !selected;
     root.querySelector(".term-help").textContent = say(
       "按实际修读时间选择；未来学期暂不可选。",
       "Choose when you took the course. Future semesters are unavailable.",
+      "実際に履修した時期を選択してください（未来の学期は選択できません）。",
     );
     const status = currentStatus();
     notice.hidden = !legacy && (!status || status === "available");
@@ -112,9 +128,10 @@ export const createTermPicker = ({ root, getLanguage, onChange }) => {
       ? say(
           "保留原记录：学期未按新格式记录。可重新选择或标记不详，原记录不会自动改写。",
           "Original record retained: its term uses a previous format. Choose a term or mark it unknown; nothing is converted automatically.",
+          "元の記録を保持しています（旧形式の学期表記）。再選択するか不明として設定できます。自動で書き換えられることはありません。",
         )
       : status && status !== "available"
-        ? `${label(selected)} · ${reasons[status]()} · ${say("原选择已保留，请重新选择后预览。", "Your selection is retained. Choose another term before previewing.")}`
+        ? `${label(selected)} · ${reasons[status]()} · ${say("原选择已保留，请重新选择后预览。", "Your selection is retained. Choose another term before previewing.", "選択内容は保持されています。プレビュー前に別の学期を選択してください。")}`
         : "";
     if (open) {
       const active = document.activeElement;
@@ -133,11 +150,11 @@ export const createTermPicker = ({ root, getLanguage, onChange }) => {
   function renderPanel() {
     panel.hidden = false;
     panel.style.top = trigger.offsetTop + trigger.offsetHeight + 4 + "px";
-    const header = `<div class="term-panel-head">${draftYear !== null ? `<button type="button" data-back aria-label="${say("返回选择年份", "Back to years")}">← ${draftYear}</button>` : `<strong id="term-panel-title">${say("选择年份", "Choose a year")}</strong>`}<button type="button" data-close aria-label="${say("关闭学期选择", "Close term picker")}">×</button></div>`;
+    const header = `<div class="term-panel-head">${draftYear !== null ? `<button type="button" data-back aria-label="${say("返回选择年份", "Back to years", "年度選択に戻る")}">← ${draftYear}</button>` : `<strong id="term-panel-title">${say("选择年份", "Choose a year", "年度を選択")}</strong>`}<button type="button" data-close aria-label="${say("关闭学期选择", "Close term picker", "閉じる")}">×</button></div>`;
     if (draftYear === null) {
       panel.innerHTML =
         header +
-        `<p class="term-window">${say("新投稿年份范围", "Contribution years")}: ${Math.max(2020, yearNow() - 6)}–${yearNow()}</p><div class="term-years">${Array.from(
+        `<p class="term-window">${say("新投稿年份范围", "Contribution years", "投稿対象年度")}: ${Math.max(2020, yearNow() - 6)}–${yearNow()}</p><div class="term-years">${Array.from(
           { length: 16 },
           (_, i) => 2020 + i,
         )
@@ -153,7 +170,7 @@ export const createTermPicker = ({ root, getLanguage, onChange }) => {
     } else {
       panel.innerHTML =
         header +
-        `<strong id="term-panel-title" class="term-step-title">${say("选择学期", "Choose a semester")}</strong><div class="term-seasons">${[
+        `<strong id="term-panel-title" class="term-step-title">${say("选择学期", "Choose a semester", "学期を選択")}</strong><div class="term-seasons">${[
           "spring",
           "fall",
         ]
