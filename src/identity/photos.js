@@ -199,17 +199,17 @@ export const photos = (() => {
     const heading = required
       ? w.title
       : language === "zh"
-        ? "照片与构图（投稿与上墙需上传）"
+        ? "照片与构图（选填 · 头像展示与名片墙需上传）"
         : language === "ja"
-          ? "写真とトリミング（レビュー投稿・ウォール掲載時に必須）"
-          : "Photo and framing (required to contribute / join wall)";
+          ? "写真とトリミング（任意 · アバター表示・ウォール掲載時に必須）"
+          : "Photo and framing (optional · needed for review avatars & wall)";
     const hint = required
       ? w.hint
       : language === "zh"
-        ? "可以使用真人照、插画或风景图；只用于阅读评价时可先跳过。同一张图片分别调整横版名片和圆形头像。"
+        ? "可以使用真人照、插画或风景图；只阅读或普通写评价时可先跳过。同一张图片分别调整横版名片和圆形头像。"
         : language === "ja"
-          ? "本人の写真・イラスト・風景いずれも使用できます。レビュー閲覧のみの場合はスキップ可能です。"
-          : "Portraits, illustrations, and landscapes are all welcome; optional while only reading reviews. Adjust the landscape card and round avatar separately.";
+          ? "本人の写真・イラスト・風景いずれも使用できます。レビューの閲覧や通常投稿のみならスキップ可能です。"
+          : "Portraits, illustrations, and landscapes are all welcome; optional for reading and writing reviews. Adjust the landscape card and round avatar separately.";
     return `<section class="photo-editor"><h2>${heading}</h2><p class="hint">${hint}</p><label for="profile-photo">${w.choose}</label><input id="profile-photo" type="file" accept="image/jpeg,image/png,image/webp"><p class="hint">${w.limit}</p><p id="photo-error" class="error" role="alert" hidden></p><div class="crop-tabs" role="tablist" aria-label="${heading}">${["wall", "avatar"].map((kind, i) => `<button type="button" id="crop-${kind}-tab" role="tab" aria-selected="${!i}" aria-controls="crop-panel" data-photo-mode="${kind}">${w[kind]}</button>`).join("")}</div><div id="crop-panel" role="tabpanel" aria-labelledby="crop-wall-tab"><div class="crop-frame" id="crop-frame" data-shape="wall"><img alt="${heading}" draggable="false"><span class="empty-photo">?</span></div></div><fieldset class="crop-controls">${[
       ["zoom", 1, 3, 0.01],
       ["x", 0, 100, 1],

@@ -48,7 +48,17 @@ function reviewPayload(values, profile, userId, language, previous = null) {
   if (!contentLanguages.includes(values.content_language))
     reject("invalidContentLanguage");
   if (showName && !text(profile?.display_name)) reject("ownProfile");
-  if (showAvatar && !profile?.avatar_path) reject("profilePhoto");
+  if (
+    showAvatar &&
+    !(
+      text(profile?.display_name) &&
+      text(profile?.programme) &&
+      text(profile?.study_year) &&
+      text(profile?.bio) &&
+      profile?.avatar_path
+    )
+  )
+    reject("profilePhoto");
   if (showProfile && !profile?.is_public) reject("publicProfileNeeded");
   const credits =
     isNew && text(values.suggested_course_credits)

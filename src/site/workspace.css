@@ -2949,7 +2949,10 @@ main.is-entering > * {
   margin-bottom: 6px;
 }
 
-.field label .optional {
+.field label .optional,
+.panel h2 .optional,
+legend .optional,
+.review-disclosure-title .optional {
   display: inline-block;
   font-size: 12px;
   font-weight: 400;
@@ -3141,7 +3144,9 @@ main.is-entering > * {
 }
 
 .term-secondary button {
-  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   background: none;
   color: var(--accent-primary);
   font-size: 13px;
@@ -3358,8 +3363,10 @@ main.is-entering > * {
 }
 
 .indicator-clear {
+  display: inline-flex;
+  align-items: center;
   margin-top: 4px;
-  min-height: 36px;
+  min-height: 44px;
 }
 
 .contribution-background {
@@ -3367,11 +3374,136 @@ main.is-entering > * {
 }
 
 .contribution-background summary {
+  display: inline-flex;
+  align-items: center;
   font-size: 14.5px;
   font-weight: 600;
   cursor: pointer;
-  min-height: 40px;
+  min-height: 44px;
   padding: 8px 0;
+}
+
+.form-actions > .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Low-friction submission controls */
+.course-select-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 12px 0 10px;
+}
+
+.course-select-filter[hidden] {
+  display: none;
+}
+
+.course-select-filter input[type="search"] {
+  flex: 1 1 240px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-control);
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-size: 14.5px;
+}
+
+.course-select-filter input[type="search"]:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 1px;
+  border-color: var(--accent-primary);
+}
+
+.course-filter-count {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  line-height: 1.4;
+}
+
+.language-choice-group {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 18px 0 0;
+}
+
+.language-choice-group legend {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.review-disclosure {
+  padding: 0;
+  overflow: hidden;
+}
+
+.review-disclosure > summary {
+  position: relative;
+  display: block;
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 46px 18px 22px;
+  min-height: 56px;
+}
+
+.review-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.review-disclosure > summary::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  width: 9px;
+  height: 9px;
+  border-right: 1.8px solid var(--ink-secondary);
+  border-bottom: 1.8px solid var(--ink-secondary);
+  transform: translateY(-65%) rotate(45deg);
+  transition: transform 160ms ease;
+}
+
+.review-disclosure[open] > summary::after {
+  transform: translateY(-25%) rotate(-135deg);
+}
+
+.review-disclosure > summary:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: -3px;
+  border-radius: var(--radius-card);
+}
+
+.review-disclosure-title {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.35;
+}
+
+.review-disclosure-sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink-secondary);
+  line-height: 1.45;
+}
+
+.review-disclosure-body {
+  padding: 4px 22px 22px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.review-disclosure-body > :first-child {
+  margin-top: 16px;
 }
 
 /* Submissions List (#/mine) */
@@ -4341,6 +4473,24 @@ footer {
   .submission-actions {
     flex-direction: row;
     justify-content: flex-start;
+  }
+
+  .course-select-filter input[type="search"] {
+    flex: 1 1 100%;
+    width: 100%;
+    font-size: 16px;
+  }
+
+  .review-disclosure > summary {
+    padding: 16px 40px 16px 16px;
+  }
+
+  .review-disclosure > summary::after {
+    right: 16px;
+  }
+
+  .review-disclosure-body {
+    padding: 4px 16px 18px;
   }
 
   /* Prevent iOS Safari zoom & ensure 16px input hygiene */

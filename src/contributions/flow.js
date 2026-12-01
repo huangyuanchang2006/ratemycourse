@@ -94,7 +94,8 @@ export function createContributionFlow({
         await identity.getProfile();
         if (identity.session?.user.id !== user || turn !== epoch)
           reject("loginRequired");
-        if (!identity.complete(identity.profile)) reject("incompleteProfile");
+        if (!identity.readingComplete(identity.profile))
+          reject("incompleteProfile");
         validateTerm(values.term, review);
         const payload = reviewPayload(
           values,

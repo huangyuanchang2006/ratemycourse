@@ -489,6 +489,14 @@ async function mountWorkspace() {
   });
   listen(document, "keydown", (event) => {
     if (
+      event.target.matches("#course-filter") &&
+      event.key === "Enter" &&
+      !event.isComposing
+    ) {
+      event.preventDefault();
+      return;
+    }
+    if (
       event.target.matches("#course-search, #teacher-search") &&
       event.key === "Enter" &&
       !event.isComposing

@@ -99,7 +99,7 @@ export const copy = {
     invalidContentLanguage: "请选择评价原文使用的语言。",
     wallNameRequired: "加入名片墙前，请填写昵称。",
     invalidTerm: "请选择有效的修读学期，或选择记不清学期。",
-    incompleteProfile: "请先补齐个人资料，再提交评价。",
+    incompleteProfile: "请先填写 3 项基础资料（昵称、学部／项目、年级），再提交评价。",
     previewRequired: "请先预览公开内容。",
     saved: "我的学期",
     savedLoginRequired:
@@ -111,7 +111,7 @@ export const copy = {
     courseSaved: "已加入「我的学期」。",
     courseAlreadySaved: "这门课已在「我的学期」中。",
     courseUnsaved: "已从「我的学期」移除。",
-    readingUnlocked: "基础信息已保存，现已解锁全部完整评价。",
+    readingUnlocked: "基础信息已保存，现在可以阅读完整评价并写评价了。",
     linkCopied: "评价链接已复制。",
   },
   en: {
@@ -221,7 +221,8 @@ export const copy = {
     wallNameRequired: "Add a nickname before joining the contributor wall.",
     invalidTerm:
       "Choose an available term, or select that you do not remember it.",
-    incompleteProfile: "Complete your profile before submitting a review.",
+    incompleteProfile:
+      "Complete your 3 basic profile details (nickname, programme, year) before submitting a review.",
     previewRequired: "Preview public content first.",
     saved: "My semester",
     savedLoginRequired:
@@ -233,7 +234,8 @@ export const copy = {
     courseSaved: "Saved to My semester.",
     courseAlreadySaved: "Already in My semester.",
     courseUnsaved: "Removed from My semester.",
-    readingUnlocked: "Basic details saved. Full course reviews are now unlocked.",
+    readingUnlocked:
+      "Basic details saved. You can now read full course reviews and write your own.",
     linkCopied: "Link to review copied.",
   },
   ja: {
@@ -346,7 +348,7 @@ export const copy = {
     invalidTerm:
       "有効な履修学期を選択するか、「時期を覚えていない」を選択してください。",
     incompleteProfile:
-      "レビューを投稿する前にプロフィール項目を入力してください。",
+      "レビューを投稿する前に、基本プロフィール3項目（ニックネーム・所属学部・学年）を入力してください。",
     previewRequired: "提出前に公開プレビューを確認してください。",
     saved: "マイセメスター",
     savedLoginRequired:
@@ -359,7 +361,7 @@ export const copy = {
     courseAlreadySaved: "すでに「マイセメスター」に保存されています。",
     courseUnsaved: "「マイセメスター」から削除しました。",
     readingUnlocked:
-      "基本情報を保存しました。すべての履修レビュー全文が閲覧可能になりました。",
+      "基本情報を保存しました。レビュー全文の閲覧と投稿が可能になりました。",
     linkCopied: "レビューのリンクをコピーしました。",
   },
 };

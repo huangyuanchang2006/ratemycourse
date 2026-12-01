@@ -94,9 +94,9 @@ export function createDrafts({
                 input.value === field.value),
           )
           .forEach((input) => {
-            if (["radio", "checkbox"].includes(field.type))
-              input.checked = field.checked;
-            else input.value = field.value;
+            if (["radio", "checkbox"].includes(field.type)) {
+              if (!input.disabled) input.checked = field.checked;
+            } else input.value = field.value;
           }),
       );
     restored(form);
