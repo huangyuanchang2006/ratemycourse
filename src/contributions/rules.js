@@ -1,9 +1,10 @@
 import {
   providers,
   groups,
-  contentLanguages,
   normalizeTerm,
 } from "../catalog/index.js";
+import { detectReviewLanguage } from "./language.js";
+
 const text = (value) => String(value ?? "").trim();
 const optional = (value) => text(value) || null;
 const enabled = (value) => value === true || value === "on";
@@ -45,8 +46,6 @@ function reviewPayload(values, profile, userId, language, previous = null) {
   const showProfile = enabled(values.show_profile);
   const shareBackground = enabled(values.share_background);
   if (!userId) reject("loginRequired");
-  if (!contentLanguages.includes(values.content_language))
-    reject("invalidContentLanguage");
   if (showName && !text(profile?.display_name)) reject("ownProfile");
   if (
     showAvatar &&
@@ -73,6 +72,10 @@ function reviewPayload(values, profile, userId, language, previous = null) {
   )
     reject("invalidCredits");
   const urls = isNew ? syllabusUrls(values.suggested_course_syllabus_urls) : [];
+  const experience = authored(values.experience);
+  const detected = previous
+    ? previous.content_language
+    : detectReviewLanguage(experience);
   const payload = {
     course_id: isNew ? null : text(values.course_id),
     suggested_course_title: isNew ? text(values.suggested_course_title) : null,
@@ -106,13 +109,16 @@ function reviewPayload(values, profile, userId, language, previous = null) {
     assessment: authoredOptional(values.assessment),
     fit: authoredOptional(values.fit),
     avoid: authoredOptional(values.avoid),
-    experience: authored(values.experience),
+    experience,
     notes: authoredOptional(values.notes),
-    content_language: values.content_language,
+    // Existing review rows accept "other" as their neutral language bucket.
+    content_language: detected === "unrecognized" ? "other" : detected,
     reviewer_programme: shareBackground
-      ? (previous?.reviewer_programme ?? null)
+      ? (previous ? previous.reviewer_programme ?? null : profile?.programme ?? null)
       : null,
-    reviewer_year: shareBackground ? (previous?.reviewer_year ?? null) : null,
+    reviewer_year: shareBackground
+      ? (previous ? previous.reviewer_year ?? null : profile?.study_year ?? null)
+      : null,
     reviewer_prior_knowledge: shareBackground
       ? authoredOptional(values.reviewer_prior_knowledge)
       : null,

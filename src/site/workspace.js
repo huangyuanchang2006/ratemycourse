@@ -4,7 +4,7 @@ import { getAuth, createIdentity } from "../identity/index.js";
 import { createCatalog } from "../catalog/index.js";
 import { createContributions } from "../contributions/index.js";
 import { createAdminAccess } from "../admin/index.js";
-import { copy, sourceLanguages } from "./copy.js";
+import { copy } from "./copy.js";
 import { renderAbout } from "./about.js";
 import {
   $,
@@ -154,7 +154,6 @@ async function mountWorkspace() {
       view,
       identity,
       catalog,
-      sourceLanguages,
     }),
     access = createAdminAccess(client, renderHeader);
 

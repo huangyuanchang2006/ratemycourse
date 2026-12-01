@@ -96,7 +96,7 @@ export const copy = {
     invalidSyllabus: "请逐行填写完整的 http:// 或 https:// 链接，最多 10 个。",
     invalidCredits: "学分须在 0–999.9 之间，最多一位小数。",
     profileStudyStage: "年级／届别（自述）",
-    invalidContentLanguage: "请选择评价原文使用的语言。",
+    invalidContentLanguage: "无法读取这条评价的原文语言。",
     wallNameRequired: "加入名片墙前，请填写昵称。",
     invalidTerm: "请选择有效的修读学期，或选择记不清学期。",
     incompleteProfile: "请先填写 3 项基础资料（昵称、学部／项目、年级），再提交评价。",
@@ -217,7 +217,7 @@ export const copy = {
     invalidCredits:
       "Credits must be between 0 and 999.9, with at most one decimal place.",
     profileStudyStage: "Year / cohort (self-reported)",
-    invalidContentLanguage: "Choose the original language of your review.",
+    invalidContentLanguage: "Could not read the review’s original language.",
     wallNameRequired: "Add a nickname before joining the contributor wall.",
     invalidTerm:
       "Choose an available term, or select that you do not remember it.",
@@ -342,7 +342,7 @@ export const copy = {
     invalidCredits:
       "単位数は 0〜999.9 の範囲（小数第1位まで）で入力してください。",
     profileStudyStage: "学年・入学期（自己申告）",
-    invalidContentLanguage: "レビュー原文の言語を選択してください。",
+    invalidContentLanguage: "レビュー本文の言語を読み込めませんでした。",
     wallNameRequired:
       "トップページのカードウォールに掲載するにはニックネームが必要です。",
     invalidTerm:
@@ -363,29 +363,5 @@ export const copy = {
     readingUnlocked:
       "基本情報を保存しました。レビュー全文の閲覧と投稿が可能になりました。",
     linkCopied: "レビューのリンクをコピーしました。",
-  },
-};
-
-export const sourceLanguages = {
-  zh: {
-    zh: "中文",
-    en: "英语",
-    ja: "日语",
-    mixed: "多种语言",
-    other: "其他语言",
-  },
-  en: {
-    zh: "Chinese",
-    en: "English",
-    ja: "Japanese",
-    mixed: "Multiple languages",
-    other: "Another language",
-  },
-  ja: {
-    zh: "中国語",
-    en: "英語",
-    ja: "日本語",
-    mixed: "複数言語",
-    other: "その他",
   },
 };

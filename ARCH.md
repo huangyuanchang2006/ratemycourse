@@ -1,6 +1,6 @@
 # RateMyCourse · Architecture
 
-更新：2026-11-27（日本时间）。**先通过本页定位 module，再按任务深入 implementation。** 产品行为见 [PRD.md](PRD.md)，视觉与交互见 [DESIGN.md](DESIGN.md)。
+更新：2026-12-01（日本时间）。**先通过本页定位 module，再按任务深入 implementation。** 产品行为见 [PRD.md](PRD.md)，视觉与交互见 [DESIGN.md](DESIGN.md)。
 
 源码按六个业务 module 组织，起点为 `77a2aea`。实际发布版本以正式站 `release-manifest.json` 中的 revision / mode 为准；本页描述当前源码及其打包发布方式。
 
@@ -67,11 +67,12 @@ flowchart TD
 
 - **正式首页装配**：[landing/index.js](src/site/landing/index.js) 集中管理真实登录路由（`getAuth`）、实时上墙权限校验（`getContributorWall`，fail-closed）、语言切换与事件生命周期；[bay-hero.js](src/site/landing/bay-hero.js) 封装蓝调海湾的渲染、等比枝叶取景、异步 GSAP/ScrollTrigger 加载与清理，不含已淘汰方案的条件分支；`student-carousel/` 封装 3D 圆柱渲染与翻面交互，只接收宿主过滤后的已授权 `allowedIds` 与 `onSelectPerson` 回调。
 - **课程读取**：[store.js](src/catalog/store.js) 集中查询字段、alias、60 秒缓存、并发读取合并、失败恢复及失效；site 不再知道字段字符串或 TTL。
-- **投稿流程**：[flow.js](src/contributions/flow.js) 集中预览状态、作者、目标稿件、expected revision、保存分支和在途请求；site 不再操作确认标记或调用编辑 RPC。
+- **投稿流程**：[flow.js](src/contributions/flow.js) 集中预览状态、作者、目标稿件、expected revision、保存分支和在途请求；site 不再操作确认标记或调用编辑 RPC。本地候选新稿由 contributions/index 管理课程锚点与四步交互；四项指标共用一步，隐藏非当前步而保持同一表单挂载。改稿仍为单页。署名绑定本人资料，新稿初始开启昵称与基础背景，写作与预览都可切匿名；预览切换时重新准备 payload。
+- **原文语言**：[rules.js](src/contributions/rules.js) 在新稿预览与提交生成 payload 时调用 [language.js](src/contributions/language.js) 本地分类。歧义分类使用数据库已有的中性值 `other`，与历史「其他」共用存储枚举。已有评价复用其原语言标签。
 - **异步保存**：旧页面请求不能激活新表单上下文；同一在途确认只发一次写入；成功确认不能重放；服务器已成功写入不会仅因页面变化被标为失败。
 - **学期验证**：确认时绑定所选学期的验证上下文，保存中即使旧控件被销毁也不读取新页面的 DOM；官方开始日期与旧值保留规则不变。
 - **身份与照片**：资料、照片编辑、公开选择、签名 URL 与名片墙归 identity；Landing 与工作区通过同一公开墙 adapter 读取，失败时不恢复已撤下的人物。
-- **草稿**：[drafts.js](src/platform/drafts.js) 只处理表单记录机制；identity 和 contributions 分别持有实例。账号／目标键、同标签页存储键保持原格式。
+- **草稿**：[drafts.js](src/platform/drafts.js) 只处理表单记录机制；identity 和 contributions 分别持有实例。账号／目标键、同标签页存储键保持原格式。新稿交互触发同标签页自动保存，草稿恢复优先于默认署名选项。
 
 这是 deletion test 的落点：页面删去了演示状态与冗余多候选分支，正式业务规则集中在所属 module，公开装包校验集中在发布模块。
 
